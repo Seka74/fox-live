@@ -74,7 +74,7 @@
         let refreshTimer = null;
         const params = new URLSearchParams(location.search);
         const saved = JSON.parse(localStorage.getItem('fox_live_creds') || 'null');
-        document.getElementById('lv-proj').value = params.get('proj') || saved?.proj || '';
+        document.getElementById('lv-proj').value = params.get('proj') || saved?.proj || 'fox-systems-store';
         document.getElementById('lv-code').value = params.get('code') || saved?.code || '';
         document.getElementById('lv-pin').value = saved?.pin || '1234';
 
