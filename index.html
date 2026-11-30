@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>FOX Live — بوابة متابعة مشروعك لايف من الموبايل</title>
+    <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { min-height: 100vh; background: radial-gradient(circle at top, #0d2142 0%, #050914 68%); color: #f1f5f9; font-family: 'Cairo', sans-serif; padding: 16px; }
+        .wrap { max-width: 540px; margin: 0 auto; }
+        .brand { text-align: center; margin-bottom: 16px; }
+        .brand img { width: 66px; height: 66px; border-radius: 50%; border: 2px solid #fbbf24; box-shadow: 0 0 22px rgba(251,191,36,0.35); }
+        .brand h1 { font-family: 'Changa'; font-size: 24px; color: #fbbf24; margin-top: 6px; }
+        .card { background: rgba(11,19,36,0.95); border: 1.5px solid rgba(0,229,255,0.3); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
+        .inp { width: 100%; background: #070d1a; color: #fff; border: 1px solid rgba(0,229,255,0.3); border-radius: 10px; padding: 11px 12px; font-family: inherit; margin-bottom: 10px; font-size: 14px; }
+        .btn { width: 100%; padding: 12px; border-radius: 11px; border: none; background: linear-gradient(135deg, #fbbf24, #ff6b2b); color: #050914; font-weight: 900; font-size: 15px; cursor: pointer; font-family: inherit; }
+        .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .kpi { background: #0e1a30; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; text-align: center; }
+        .kpi .l { font-size: 12px; color: #94a3b8; }
+        .kpi .v { font-family: 'Orbitron', 'Cairo', sans-serif; font-size: 19px; font-weight: 900; margin-top: 4px; }
+        .audit-row { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 12.5px; }
+        .hidden { display: none !important; }
+        .pill { display: inline-block; background: rgba(0,230,118,0.15); color: #00e676; border: 1px solid rgba(0,230,118,0.4); border-radius: 99px; padding: 2px 10px; font-size: 11px; font-weight: 800; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="brand">
+            <img src="./assets/fox-logo.jpg" alt="FOX Live" onerror="this.style.display='none'">
+            <h1>👑 FOX Live Portal</h1>
+            <div style="font-size:12.5px; color:#94a3b8;">بوابة مستقلة ومعزولة 100% لمتابعة مبيعات وخزنة ورقابة مشروعك لايف</div>
+        </div>
+
+        <div id="login-card" class="card">
+            <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">معرّف السحابة (Firebase Project ID)</label>
+            <input id="lv-proj" class="inp" placeholder="مثال: fox-systems-store" style="direction:ltr;">
+            <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">كود جهاز المحل / العيادة (المعزول)</label>
+            <input id="lv-code" class="inp" placeholder="FOX-XXXX-XXXX" style="direction:ltr; text-transform:uppercase;">
+            <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">الرقم السري الخاص بك (PIN)</label>
+            <input id="lv-pin" type="password" class="inp" placeholder="1234" value="1234">
+            <button class="btn" onclick="connectLive(true)">🚀 دخول ومتابعة مشروعي لايف</button>
+        </div>
+
+        <div id="dash" class="hidden">
+            <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                    <div class="pill">● متصل لايف (تحديث تلقائي كل 30 ثانية)</div>
+                    <div id="d-shop" style="font-size:18px; font-weight:900; color:#00e5ff; margin-top:4px;"></div>
+                    <div id="d-time" style="font-size:11.5px; color:#94a3b8;"></div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                    <button onclick="connectLive(false)" style="background:#00e5ff; color:#02131f; border:none; border-radius:9px; padding:7px 12px; font-weight:800; cursor:pointer;">🔄 تحديث</button>
+                    <button onclick="disconnectLive()" style="background:#1e293b; color:#f87171; border:1px solid rgba(248,113,113,0.4); border-radius:9px; padding:5px 10px; font-size:11.5px; font-weight:800; cursor:pointer;">خروج</button>
+                </div>
+            </div>
+
+            <div class="kpis">
+                <div class="kpi"><div class="l">مبيعات / تحصيلات اليوم</div><div class="v" id="d-sales" style="color:#00e676;">0</div></div>
+                <div class="kpi"><div class="l">رصيد الخزنة الحالي</div><div class="v" id="d-treas" style="color:#00e5ff;">0</div></div>
+                <div class="kpi"><div class="l">مصروفات اليوم</div><div class="v" id="d-exp" style="color:#ff3b5c;">0</div></div>
+                <div class="kpi"><div class="l">صافي اليوم</div><div class="v" id="d-net" style="color:#fbbf24;">0</div></div>
+            </div>
+
+            <div class="card">
+                <h3 style="font-size:15px; color:#c084fc; margin-bottom:8px;">🛡️ آخر حركات سجل الرقابة (Audit Log)</h3>
+                <div id="d-audit"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let refreshTimer = null;
+        const params = new URLSearchParams(location.search);
+        const saved = JSON.parse(localStorage.getItem('fox_live_creds') || 'null');
+        document.getElementById('lv-proj').value = params.get('proj') || saved?.proj || '';
+        document.getElementById('lv-code').value = params.get('code') || saved?.code || '';
+        document.getElementById('lv-pin').value = saved?.pin || '1234';
+
+        async function connectLive(showErrors) {
+            const proj = document.getElementById('lv-proj').value.trim();
+            const code = document.getElementById('lv-code').value.trim().toUpperCase();
+            const pin = document.getElementById('lv-pin').value.trim();
+            if (!proj || !code) { if (showErrors) alert('أدخل معرّف السحابة وكود الجهاز!'); return; }
+            try {
+                const docId = code.replace(/[^A-Za-z0-9_-]/g, '');
+                const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(proj)}/databases/(default)/documents/fox_live/${encodeURIComponent(docId)}`;
+                const r = await fetch(url, { cache: 'no-store' });
+                if (!r.ok) { if (showErrors) alert('لم يتم العثور على مزامنة لهذا الكود بعد — افتح تاب "السحابة و Pro/VIP" داخل السيستم واضغط "مزامنة الآن"!'); return; }
+                const doc = await r.json();
+                const savedPin = doc.fields?.pin?.stringValue || '1234';
+                if (savedPin !== pin) { if (showErrors) alert('❌ الرقم السري (PIN) غير صحيح!'); return; }
+                localStorage.setItem('fox_live_creds', JSON.stringify({ proj, code, pin }));
+                const data = JSON.parse(doc.fields?.payloadJson?.stringValue || '{}');
+                document.getElementById('login-card').classList.add('hidden');
+                document.getElementById('dash').classList.remove('hidden');
+                const sales = Number(data.todaySales) || 0, exp = Number(data.todayExpenses) || 0;
+                document.getElementById('d-shop').textContent = `${data.shopName || data.productName || 'FOX Systems'} (${data.productCode || ''})`;
+                document.getElementById('d-time').textContent = 'آخر تحديث: ' + new Date(doc.fields?.updatedAt?.stringValue || Date.now()).toLocaleString('ar-EG');
+                document.getElementById('d-sales').textContent = sales.toFixed(2) + ' ج.م';
+                document.getElementById('d-treas').textContent = (Number(data.treasuryBalance) || 0).toFixed(2) + ' ج.م';
+                document.getElementById('d-exp').textContent = exp.toFixed(2) + ' ج.م';
+                document.getElementById('d-net').textContent = (sales - exp).toFixed(2) + ' ج.م';
+                document.getElementById('d-audit').innerHTML = (data.recentAudit || []).map(a => `
+                    <div class="audit-row">
+                        <strong style="color:#00e5ff;">${a.action}</strong> — <span>${a.user_name}</span>
+                        <div style="color:#94a3b8; font-size:11.5px;">${a.details || ''} • ${a.created_at || ''}</div>
+                    </div>
+                `).join('') || '<div style="color:#64748b;">لا توجد حركات مسجلة بعد</div>';
+                if (!refreshTimer) refreshTimer = setInterval(() => connectLive(false), 30000);
+            } catch (e) { if (showErrors) alert('تعذر الاتصال بالسحابة: ' + e.message); }
+        }
+        function disconnectLive() {
+            clearInterval(refreshTimer); refreshTimer = null;
+            localStorage.removeItem('fox_live_creds');
+            document.getElementById('dash').classList.add('hidden');
+            document.getElementById('login-card').classList.remove('hidden');
+        }
+        if (saved?.proj && saved?.code) connectLive(false);
+    </script>
+</body>
+</html>
