@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOX Live — المتابعة الكاملة لمشروعك من الموبايل (VIP)</title>
+    <title>FOX Live — مرآة نظامك الكاملة على الموبايل (VIP)</title>
     <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <style>
@@ -11,28 +11,29 @@
         body { min-height: 100vh; background: radial-gradient(circle at top, #0d2142 0%, #040812 68%); color: #f1f5f9; font-family: 'Cairo', sans-serif; padding: 12px; overflow-x: hidden; }
         .fox-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; display: flex; align-items: center; justify-content: center; }
         .fox-bg img { width: 260px; height: 260px; border-radius: 50%; opacity: 0.08; filter: drop-shadow(0 0 36px #00e5ff); }
-        .wrap { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; width: 100%; }
-        .brand { text-align: center; margin: 8px 0 16px; }
-        .brand img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #fbbf24; box-shadow: 0 0 22px rgba(251,191,36,0.4); }
-        .brand h1 { font-family: 'Changa'; font-size: clamp(20px, 5vw, 26px); color: #fbbf24; margin-top: 6px; }
-        .card { background: rgba(11,19,36,0.94); backdrop-filter: blur(12px); border: 1.5px solid rgba(0,229,255,0.3); border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); width: 100%; overflow: hidden; }
-        .inp { width: 100%; background: #060c1a; color: #fff; border: 1.5px solid rgba(0,229,255,0.3); border-radius: 12px; padding: 12px 14px; font-family: inherit; margin-bottom: 12px; font-size: 15px; }
-        .btn { width: 100%; padding: 13px; border-radius: 12px; border: none; background: linear-gradient(135deg, #fbbf24, #ff6b2b); color: #050914; font-weight: 900; font-size: 15px; cursor: pointer; font-family: inherit; }
-        .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .wrap { position: relative; z-index: 2; max-width: 920px; margin: 0 auto; width: 100%; }
+        .brand { text-align: center; margin: 6px 0 14px; }
+        .brand img { width: 62px; height: 62px; border-radius: 50%; border: 2px solid #fbbf24; box-shadow: 0 0 22px rgba(251,191,36,0.4); }
+        .brand h1 { font-family: 'Changa'; font-size: clamp(20px, 4.8vw, 26px); color: #fbbf24; margin-top: 4px; }
+        .card { background: rgba(11,19,36,0.95); backdrop-filter: blur(12px); border: 1.5px solid rgba(0,229,255,0.3); border-radius: 18px; padding: 15px; margin-bottom: 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); width: 100%; overflow: hidden; }
+        .inp, .sel { width: 100%; background: #060c1a; color: #fff; border: 1.5px solid rgba(0,229,255,0.3); border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 13.5px; }
+        .btn { width: 100%; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, #fbbf24, #ff6b2b); color: #050914; font-weight: 900; font-size: 15px; cursor: pointer; font-family: inherit; }
+        .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
         @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        .kpi { background: #0d1930; border: 1px solid rgba(0,229,255,0.2); border-radius: 14px; padding: 12px 8px; text-align: center; min-width: 0; }
-        .kpi .l { font-size: 11.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .kpi .v { font-family: 'Orbitron', sans-serif; font-size: clamp(14px, 3.6vw, 18px); font-weight: 900; margin-top: 5px; word-break: break-word; }
-        .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-        @media (min-width: 600px) { .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        .tab-btn { background: #0d1930; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.14); padding: 10px 6px; border-radius: 11px; font-weight: 800; font-size: 12.5px; cursor: pointer; font-family: inherit; text-align: center; }
+        .kpi { background: #0d1930; border: 1px solid rgba(0,229,255,0.2); border-radius: 14px; padding: 11px 8px; text-align: center; }
+        .kpi .l { font-size: 11.5px; color: #94a3b8; }
+        .kpi .v { font-family: 'Orbitron', sans-serif; font-size: clamp(14px, 3.2vw, 18px); font-weight: 900; margin-top: 4px; }
+        .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+        .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+        @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+        .tab-btn { background: #0d1930; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.14); padding: 9px 6px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; font-family: inherit; text-align: center; }
         .tab-btn.active { background: linear-gradient(135deg, #00e5ff, #0284c7); color: #02131f; border-color: #00e5ff; }
         .row-item { padding: 11px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 8px; cursor: pointer; word-wrap: break-word; }
         .row-item:hover { border-color: #00e5ff; }
         .mono { font-family: 'Orbitron', monospace; direction: ltr; unicode-bidi: embed; }
         .pill { display: inline-block; background: rgba(0,230,118,0.15); color: #00e676; border: 1px solid rgba(0,230,118,0.4); border-radius: 99px; padding: 2px 10px; font-size: 11px; font-weight: 800; }
         .modal-bg { position: fixed; inset: 0; background: rgba(2,6,14,0.86); backdrop-filter: blur(8px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 14px; }
-        .modal-card { background: #0b1428; border: 1.5px solid #00e5ff; border-radius: 18px; width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto; padding: 18px; }
+        .modal-card { background: #0b1428; border: 1.5px solid #00e5ff; border-radius: 18px; width: 100%; max-width: 500px; max-height: 86vh; overflow-y: auto; padding: 18px; }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -42,20 +43,19 @@
         <div class="brand">
             <img src="./assets/fox-logo.jpg" alt="FOX Live" onerror="this.style.display='none'">
             <h1>👑 FOX Live — نظامك بالكامل على موبايلك</h1>
-            <div style="font-size:12.5px; color:#94a3b8;">فواتير بأصنافها • مشتريات • خزنة • ورديات • تقارير • رقابة (تحديث كل 5 ثواني)</div>
+            <div style="font-size:12px; color:#94a3b8;">بحث باليوم والساعة والشهر والسنة • تحديث تلقائي كل 5 ثواني • نظام 12 ساعة (ص/م)</div>
         </div>
 
         <div id="login-card" class="card">
             <label style="font-size:12.5px; color:#94a3b8; display:block; margin-bottom:5px;">كود جهاز المحل / العيادة</label>
-            <input id="lv-code" class="inp mono" placeholder="FOX-XXXX-XXXX" style="text-transform:uppercase;">
+            <input id="lv-code" class="inp mono" placeholder="FOX-XXXX-XXXX" style="text-transform:uppercase; margin-bottom:10px;">
             <label style="font-size:12.5px; color:#94a3b8; display:block; margin-bottom:5px;">الرقم السري (PIN — افتراضي 1234)</label>
-            <input id="lv-pin" type="password" class="inp" value="1234">
+            <input id="lv-pin" type="password" class="inp" value="1234" style="margin-bottom:12px;">
             <button class="btn" onclick="connectLive(true)">⚡ اتصال ومتابعة لايف الآن</button>
         </div>
 
-        <!-- VIP-ONLY LOCK CARD -->
         <div id="vip-lock-card" class="card hidden" style="text-align:center; border-color:#fbbf24;">
-            <div style="font-size:40px; margin-bottom:8px;">🔒</div>
+            <div style="font-size:38px; margin-bottom:8px;">🔒</div>
             <h2 style="font-family:'Changa'; color:#fbbf24; margin-bottom:8px;">ميزة المتابعة اللايف متاحة لباقة VIP فقط!</h2>
             <p id="vip-lock-msg" style="font-size:14px; color:#cbd5e1; margin-bottom:16px;"></p>
             <a id="vip-wa-btn" href="https://wa.me/201558565832" target="_blank" class="btn" style="display:block; text-decoration:none; margin-bottom:10px;">💬 تواصل مع م/ السيد علام للترقية لباقة VIP</a>
@@ -67,7 +67,7 @@
                 <div>
                     <div class="pill">● VIP متصل لايف (كل 5 ثواني)</div>
                     <div id="d-shop" style="font-size:17px; font-weight:900; color:#00e5ff; margin-top:4px;"></div>
-                    <div id="d-time" class="mono" style="font-size:11px; color:#94a3b8;"></div>
+                    <div id="d-time" style="font-size:11.5px; color:#94a3b8;"></div>
                 </div>
                 <button onclick="disconnectLive()" style="background:#1e293b; color:#f87171; border:1px solid rgba(248,113,113,0.4); border-radius:10px; padding:8px 14px; font-weight:800; cursor:pointer;">خروج</button>
             </div>
@@ -79,17 +79,44 @@
                 <div class="kpi"><div class="l">صافي اليوم</div><div class="v" id="d-net" style="color:#fbbf24;">0</div></div>
             </div>
 
+            <!-- Global Search + Day / Hour / Month / Year Filter Bar -->
+            <div class="card">
+                <div class="filter-grid">
+                    <input id="f-q" class="inp" placeholder="🔍 بحث (عميل، فاتورة، صنف، كاشير...)" oninput="renderViews()">
+                    <select id="f-period" class="sel" onchange="renderViews()">
+                        <option value="all">📅 كل السجلات</option>
+                        <option value="today">📅 اليوم فقط</option>
+                        <option value="month">🗓️ هذا الشهر</option>
+                        <option value="year">📆 هذه السنة</option>
+                    </select>
+                    <input id="f-date" type="date" class="inp" title="تاريخ محدد" onchange="renderViews()">
+                    <select id="f-hour" class="sel" onchange="renderViews()">
+                        <option value="">🕐 كل الساعات</option>
+                        <option value="00">12 ص</option><option value="01">01 ص</option><option value="02">02 ص</option><option value="03">03 ص</option>
+                        <option value="04">04 ص</option><option value="05">05 ص</option><option value="06">06 ص</option><option value="07">07 ص</option>
+                        <option value="08">08 ص</option><option value="09">09 ص</option><option value="10">10 ص</option><option value="11">11 ص</option>
+                        <option value="12">12 م</option><option value="13">01 م</option><option value="14">02 م</option><option value="15">03 م</option>
+                        <option value="16">04 م</option><option value="17">05 م</option><option value="18">06 م</option><option value="19">07 م</option>
+                        <option value="20">08 م</option><option value="21">09 م</option><option value="22">10 م</option><option value="23">11 م</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="tabs">
                 <button id="tb-inv" class="tab-btn active" onclick="switchTab('inv')">🧾 الفواتير</button>
                 <button id="tb-pur" class="tab-btn" onclick="switchTab('pur')">📥 مشتريات ومصروفات</button>
                 <button id="tb-trs" class="tab-btn" onclick="switchTab('trs')">🏦 الخزنة والورديات</button>
+                <button id="tb-stk" class="tab-btn" onclick="switchTab('stk')">📦 المخزن</button>
+                <button id="tb-cus" class="tab-btn" onclick="switchTab('cus')">👥 العملاء/الآجل</button>
                 <button id="tb-rep" class="tab-btn" onclick="switchTab('rep')">📊 التقارير والرقابة</button>
             </div>
 
             <div id="box-inv" class="card"><div id="d-invoices"></div></div>
             <div id="box-pur" class="card hidden"><h3 style="color:#00e5ff;font-size:15px;margin-bottom:8px;">📥 فواتير المشتريات / المعامل</h3><div id="d-purchases"></div><h3 style="color:#ff3b5c;font-size:15px;margin:14px 0 8px;">💸 المصروفات</h3><div id="d-expenses"></div></div>
-            <div id="box-trs" class="card hidden"><h3 style="color:#fbbf24;font-size:15px;margin-bottom:8px;">🔐 الورديات (Shifts)</h3><div id="d-shifts"></div><h3 style="color:#00e676;font-size:15px;margin:14px 0 8px;">🏦 حركة الخزنة</h3><div id="d-treasury"></div></div>
-            <div id="box-rep" class="card hidden"><div id="d-month-rep" style="background:#081122;border:1px solid rgba(0,229,255,0.25);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13.5px;line-height:1.9;"></div><h3 style="color:#c084fc;font-size:15px;margin-bottom:8px;">🛡️ سجل الرقابة (اضغط للتفاصيل)</h3><div id="d-audit"></div></div>
+            <div id="box-trs" class="card hidden"><h3 style="color:#fbbf24;font-size:15px;margin-bottom:8px;">🔐 الورديات</h3><div id="d-shifts"></div><h3 style="color:#00e676;font-size:15px;margin:14px 0 8px;">🏦 حركة الخزنة</h3><div id="d-treasury"></div></div>
+            <div id="box-stk" class="card hidden"><h3 style="color:#00e5ff;font-size:15px;margin-bottom:8px;">📦 جرد المخزن والنواقص</h3><div id="d-stock"></div></div>
+            <div id="box-cus" class="card hidden"><h3 style="color:#fbbf24;font-size:15px;margin-bottom:8px;">👥 العملاء / المرضى والمديونيات</h3><div id="d-customers"></div></div>
+            <div id="box-rep" class="card hidden"><div id="d-summary-rep" style="background:#081122;border:1px solid rgba(0,229,255,0.25);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13.5px;line-height:2;"></div><h3 style="color:#c084fc;font-size:15px;margin-bottom:8px;">🛡️ سجل الرقابة (اضغط للتفاصيل)</h3><div id="d-audit"></div></div>
         </div>
     </div>
 
@@ -98,6 +125,14 @@
     <script>
         const PROJ = 'fox-systems-store';
         const num = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const fmt12 = (str) => {
+            if (!str) return '-';
+            return String(str).replace(/(\d{4}-\d{2}-\d{2})?[ T]?([0-2]\d):([0-5]\d)(:[0-5]\d)?/, (_, d, h, m) => {
+                const hh = parseInt(h, 10); const ap = hh >= 12 ? 'م' : 'ص';
+                return `${d ? d + ' ' : ''}${String(hh % 12 || 12).padStart(2, '0')}:${m} ${ap}`;
+            });
+        };
+
         let refreshTimer = null, latestData = null;
         const params = new URLSearchParams(location.search);
         const saved = JSON.parse(localStorage.getItem('fox_live_creds') || 'null');
@@ -105,46 +140,87 @@
         document.getElementById('lv-pin').value = saved?.pin || '1234';
 
         function switchTab(t) {
-            ['inv','pur','trs','rep'].forEach(k => {
+            ['inv','pur','trs','stk','cus','rep'].forEach(k => {
                 document.getElementById('box-' + k).classList.toggle('hidden', k !== t);
                 document.getElementById('tb-' + k).classList.toggle('active', k === t);
             });
         }
 
-        function openInvoiceDetail(idx) {
-            const inv = (latestData?.recentInvoices || [])[idx]; if (!inv) return;
+        function matchFilter(dtStr, searchHaystack) {
+            const q = (document.getElementById('f-q')?.value || '').toLowerCase().trim();
+            const per = document.getElementById('f-period')?.value || 'all';
+            const specDate = document.getElementById('f-date')?.value || '';
+            const specHr = document.getElementById('f-hour')?.value || '';
+            if (q && !String(searchHaystack || '').toLowerCase().includes(q)) return false;
+            const dt = String(dtStr || '');
+            const today = new Date().toISOString().slice(0, 10);
+            if (specDate && !dt.startsWith(specDate)) return false;
+            if (!specDate) {
+                if (per === 'today' && !dt.startsWith(today)) return false;
+                if (per === 'month' && !dt.startsWith(today.slice(0, 7))) return false;
+                if (per === 'year' && !dt.startsWith(today.slice(0, 4))) return false;
+            }
+            if (specHr) {
+                const m = dt.match(/[ T]([0-2]\d):/);
+                if (!m || m[1] !== specHr) return false;
+            }
+            return true;
+        }
+
+        function showModal(html) { document.getElementById('det-body').innerHTML = html; document.getElementById('det-modal').classList.remove('hidden'); }
+        function openInvoiceDetail(inv) {
             let itemsHtml = '';
             if (inv.items_raw) {
                 try {
                     const arr = JSON.parse(inv.items_raw);
-                    if (arr.length) itemsHtml = `<div style="margin:12px 0;background:#070e1d;border-radius:10px;padding:10px;"><div style="font-size:12px;color:#00e5ff;font-weight:800;margin-bottom:6px;">الأصناف والكميات:</div>${arr.map(i => `<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>${i.name || i.title} × <strong>${i.qty || 1}</strong></span><strong class="mono">${num((i.price || i.unit_price || 0) * (i.qty || 1))} EGP</strong></div>`).join('')}</div>`;
+                    if (arr.length) itemsHtml = `<div style="margin:12px 0;background:#070e1d;border-radius:10px;padding:10px;"><div style="font-size:12px;color:#00e5ff;font-weight:800;margin-bottom:6px;">الأصناف والكميات والأسعار:</div>${arr.map(i => `<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>${i.name || i.title} × <strong>${i.qty || 1}</strong></span><strong class="mono">${num((i.price || i.unit_price || 0) * (i.qty || 1))} EGP</strong></div>`).join('')}</div>`;
                 } catch {}
             }
             if (!itemsHtml && inv.summary) itemsHtml = `<div style="margin:12px 0;background:#070e1d;border-radius:10px;padding:10px;font-size:13px;">${inv.summary}</div>`;
-            document.getElementById('det-body').innerHTML = `
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="color:#00e5ff;font-family:'Changa';">🧾 تفاصيل <span class="mono">${inv.ref_no || ''}</span></h3><button style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;" onclick="document.getElementById('det-modal').classList.add('hidden')">&times;</button></div>
-                <div style="font-size:13.5px;line-height:1.9;">
-                    <div><strong>العميل / المريض:</strong> ${inv.customer || 'عميل نقدي'}</div>
-                    <div><strong>الكاشير:</strong> ${inv.user_name || '-'} • <strong>الدفع:</strong> ${inv.payment_method || 'cash'}</div>
-                    <div><strong>الوقت:</strong> <span class="mono">${inv.created_at || '-'}</span></div>
-                    <div><strong>الخصم:</strong> <strong class="mono" style="color:#fbbf24;">${num(inv.discount || 0)} EGP</strong></div>
-                    <div style="font-size:17px;color:#00e676;margin-top:4px;"><strong>الإجمالي: <span class="mono">${num(inv.total)} EGP</span></strong></div>
-                </div>${itemsHtml}`;
-            document.getElementById('det-modal').classList.remove('hidden');
+            showModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="color:#00e5ff;font-family:'Changa';">🧾 فاتورة <span class="mono">${inv.ref_no || ''}</span></h3><button style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;" onclick="document.getElementById('det-modal').classList.add('hidden')">&times;</button></div><div style="font-size:13.5px;line-height:1.9;"><div><strong>العميل / المريض:</strong> ${inv.customer || 'عميل نقدي'}</div><div><strong>الكاشير:</strong> ${inv.user_name || '-'} • <strong>الدفع:</strong> ${inv.payment_method || 'cash'}</div><div><strong>الوقت:</strong> ${fmt12(inv.created_at)}</div><div><strong>الخصم:</strong> <strong class="mono" style="color:#fbbf24;">${num(inv.discount || 0)} EGP</strong></div><div style="font-size:17px;color:#00e676;margin-top:4px;"><strong>الإجمالي: <span class="mono">${num(inv.total)} EGP</span></strong></div></div>${itemsHtml}`);
+        }
+        function openAuditDetail(a) {
+            showModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="color:#c084fc;font-family:'Changa';">🛡️ تفاصيل الحركة</h3><button style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;" onclick="document.getElementById('det-modal').classList.add('hidden')">&times;</button></div><div style="font-size:14px;line-height:2;"><div><strong>العملية:</strong> <span style="color:#00e5ff;">${a.action}</span></div><div><strong>المستخدم:</strong> ${a.user_name}</div><div><strong>الوقت:</strong> ${fmt12(a.created_at)}</div><div style="margin-top:8px;background:#070e1d;padding:10px;border-radius:10px;">${a.details || '-'}</div></div>`);
         }
 
-        function openAuditDetail(idx) {
-            const a = (latestData?.recentAudit || [])[idx]; if (!a) return;
-            document.getElementById('det-body').innerHTML = `
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="color:#c084fc;font-family:'Changa';">🛡️ تفاصيل الحركة</h3><button style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;" onclick="document.getElementById('det-modal').classList.add('hidden')">&times;</button></div>
-                <div style="font-size:14px;line-height:2;"><div><strong>العملية:</strong> <span style="color:#00e5ff;">${a.action}</span></div><div><strong>بواسطة:</strong> ${a.user_name}</div><div><strong>الوقت:</strong> <span class="mono">${a.created_at || '-'}</span></div><div style="margin-top:8px;background:#070e1d;padding:10px;border-radius:10px;">${a.details || '-'}</div></div>`;
-            document.getElementById('det-modal').classList.remove('hidden');
+        function renderViews() {
+            if (!latestData) return;
+            const invs = (latestData.recentInvoices || []).filter(x => matchFilter(x.created_at, `${x.ref_no} ${x.customer} ${x.user_name} ${x.items_raw || ''} ${x.summary || ''}`));
+            window._fInvs = invs;
+            document.getElementById('d-invoices').innerHTML = invs.map((inv, i) => `
+                <div class="row-item" onclick="openInvoiceDetail(window._fInvs[${i}])">
+                    <div style="display:flex;justify-content:space-between;gap:8px;"><strong class="mono" style="color:#00e5ff;">${inv.ref_no || '#'+(i+1)}</strong><strong class="mono" style="color:#00e676;">${num(inv.total)} EGP</strong></div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-top:4px;flex-wrap:wrap;gap:4px;"><span>${inv.customer || 'نقدي'} • ${inv.user_name || ''}</span><span>${fmt12(inv.created_at)} • ${Number(inv.discount)>0 ? `خصم ${num(inv.discount)}` : 'تفاصيل ◀'}</span></div>
+                </div>`).join('') || '<div style="text-align:center;color:#64748b;padding:14px;">لا توجد فواتير مطابقة للبحث/التاريخ</div>';
+
+            const purs = (latestData.recentPurchases || []).filter(x => matchFilter(x.created_at, `${x.ref_no} ${x.party} ${x.user_name} ${x.notes || ''}`));
+            document.getElementById('d-purchases').innerHTML = purs.map(p => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong class="mono">${p.ref_no || '-'}</strong><strong class="mono" style="color:#fbbf24;">${num(p.total)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${p.party || '-'} • ${p.user_name || ''} • ${fmt12(p.created_at)}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد مشتريات</div>';
+
+            const exps = (latestData.recentExpenses || []).filter(x => matchFilter(x.created_at, `${x.category} ${x.description} ${x.user_name}`));
+            document.getElementById('d-expenses').innerHTML = exps.map(e => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>${e.category}</strong><strong class="mono" style="color:#ff3b5c;">-${num(e.amount)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${e.description || ''} • ${e.user_name || ''} • ${fmt12(e.created_at)}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد مصروفات</div>';
+
+            const shs = (latestData.shifts || []).filter(x => matchFilter(x.opened_at, `${x.id} ${x.user_name}`));
+            document.getElementById('d-shifts').innerHTML = shs.map(s => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>وردية #${s.id} (${s.user_name})</strong><span class="pill" style="${s.status==='open'?'':'background:rgba(148,163,184,0.18);color:#cbd5e1;border-color:#64748b;'}">${s.status==='open'?'مفتوحة':'مقفولة'}</span></div><div style="font-size:12px;color:#94a3b8;margin-top:4px;">الفتح: ${fmt12(s.opened_at)} • المتوقع: <strong class="mono">${num(s.expected_cash)}</strong> • الفرق: <strong class="mono">${s.diff_cash!=null?num(s.diff_cash):'-'}</strong></div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد ورديات</div>';
+
+            const trs = (latestData.treasuryTxs || []).filter(x => matchFilter(x.created_at, `${x.source} ${x.description} ${x.user_name}`));
+            document.getElementById('d-treasury').innerHTML = trs.map(t => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong style="color:${t.type==='in'?'#00e676':'#ff3b5c'};">${t.type==='in'?'📥 وارد':'📤 منصرف'} (${t.source})</strong><strong class="mono">${t.type==='in'?'+':'-'}${num(t.amount)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${t.description || ''} • الرصيد بعد: <strong class="mono">${num(t.balance_after)}</strong> • ${fmt12(t.created_at)}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد حركات خزنة</div>';
+
+            const q = (document.getElementById('f-q')?.value || '').toLowerCase().trim();
+            const stks = (latestData.inventory || []).filter(x => !q || String(x.name || '').toLowerCase().includes(q));
+            document.getElementById('d-stock').innerHTML = stks.map(p => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>${p.name}</strong><strong class="mono" style="color:${Number(p.stock)<=Number(p.min_stock)?'#ff3b5c':'#00e676'};">الرصيد: ${p.stock}</strong></div><div style="font-size:12px;color:#94a3b8;">التكلفة: <span class="mono">${num(p.cost_price)}</span> • البيع: <span class="mono">${num(p.sale_price)}</span></div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد أصناف</div>';
+
+            const cuss = (latestData.customers || []).filter(x => !q || `${x.name} ${x.phone}`.toLowerCase().includes(q));
+            document.getElementById('d-customers').innerHTML = cuss.map(c => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>${c.name}</strong><strong class="mono" style="color:${Number(c.balance)>0?'#ff3b5c':'#00e676'};">${num(c.balance)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;" class="mono">${c.phone || '-'}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا يوجد عملاء</div>';
+
+            const auds = (latestData.recentAudit || []).filter(x => matchFilter(x.created_at, `${x.action} ${x.user_name} ${x.details}`));
+            window._fAuds = auds;
+            document.getElementById('d-audit').innerHTML = auds.map((a, i) => `<div class="row-item" onclick="openAuditDetail(window._fAuds[${i}])"><strong style="color:#c084fc;">${a.action}</strong> — <span>${a.user_name}</span><div style="color:#94a3b8;font-size:12px;margin-top:3px;">${a.details || ''} • ${fmt12(a.created_at)}</div></div>`).join('') || '<div style="color:#64748b;">لا توجد حركات</div>';
         }
 
         async function connectLive(showErrors) {
             const code = document.getElementById('lv-code').value.trim().toUpperCase();
             const pin = document.getElementById('lv-pin').value.trim();
-            if (!code) { if (showErrors) alert('أدخل كود الجهاز (FOX-XXXX-XXXX)'); return; }
+            if (!code) { if (showErrors) alert('أدخل كود الجهاز'); return; }
             try {
                 const docId = code.replace(/[^A-Za-z0-9_-]/g, '');
                 const url = `https://firestore.googleapis.com/v1/projects/${PROJ}/databases/(default)/documents/fox_live/${encodeURIComponent(docId)}`;
@@ -153,45 +229,30 @@
                 const doc = await r.json();
                 latestData = JSON.parse(doc.fields?.payloadJson?.stringValue || '{}');
 
-                // STRICT VIP CHECK!
                 if (latestData.locked === true || Number(latestData.tierLevel) < 3) {
-                    document.getElementById('login-card').classList.add('hidden');
-                    document.getElementById('dash').classList.add('hidden');
+                    document.getElementById('login-card').classList.add('hidden'); document.getElementById('dash').classList.add('hidden');
                     document.getElementById('vip-lock-card').classList.remove('hidden');
                     document.getElementById('vip-lock-msg').textContent = latestData.message || `كود الجهاز (${code}) على باقة ${latestData.tierName || 'BASIC'} — ميزة المتابعة اللايف متاحة لباقة VIP فقط!`;
-                    document.getElementById('vip-wa-btn').href = `https://wa.me/201558565832?text=${encodeURIComponent('السلام عليكم م/ السيد علام، أرغب في الترقية لباقة VIP لتفعيل المتابعة اللايف — كود جهازي: ' + code)}`;
+                    document.getElementById('vip-wa-btn').href = `https://wa.me/201558565832?text=${encodeURIComponent('السلام عليكم م/ السيد علام، أرغب في الترقية لباقة VIP — كود جهازي: ' + code)}`;
                     return;
                 }
-
                 if ((doc.fields?.pin?.stringValue || '1234') !== pin) { if (showErrors) alert('الرقم السري PIN غير صحيح!'); return; }
                 localStorage.setItem('fox_live_creds', JSON.stringify({ code, pin }));
-                document.getElementById('login-card').classList.add('hidden');
-                document.getElementById('vip-lock-card').classList.add('hidden');
-                document.getElementById('dash').classList.remove('hidden');
+                document.getElementById('login-card').classList.add('hidden'); document.getElementById('vip-lock-card').classList.add('hidden'); document.getElementById('dash').classList.remove('hidden');
 
                 const sales = Number(latestData.todaySales) || 0, exp = Number(latestData.todayExpenses) || 0;
+                const mS = Number(latestData.monthSales) || 0, mE = Number(latestData.monthExpenses) || 0;
+                const yS = Number(latestData.yearSales) || 0, yE = Number(latestData.yearExpenses) || 0;
                 document.getElementById('d-shop').textContent = latestData.shopName || latestData.productName || 'FOX Systems';
-                document.getElementById('d-time').textContent = new Date(doc.fields?.updatedAt?.stringValue || Date.now()).toLocaleString('en-US');
+                document.getElementById('d-time').textContent = 'آخر تحديث: ' + new Date(doc.fields?.updatedAt?.stringValue || Date.now()).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
                 document.getElementById('d-sales').textContent = `${num(sales)} EGP`;
                 document.getElementById('d-treas').textContent = `${num(latestData.treasuryBalance)} EGP`;
                 document.getElementById('d-exp').textContent = `${num(exp)} EGP`;
                 document.getElementById('d-net').textContent = `${num(sales - exp)} EGP`;
-
-                document.getElementById('d-invoices').innerHTML = (latestData.recentInvoices || []).map((inv, i) => `
-                    <div class="row-item" onclick="openInvoiceDetail(${i})">
-                        <div style="display:flex;justify-content:space-between;gap:8px;"><strong class="mono" style="color:#00e5ff;">${inv.ref_no || '#'+(i+1)}</strong><strong class="mono" style="color:#00e676;">${num(inv.total)} EGP</strong></div>
-                        <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-top:4px;"><span>${inv.customer || 'نقدي'} • ${inv.user_name || ''}</span><span>${Number(inv.discount)>0 ? `خصم ${num(inv.discount)}` : 'تفاصيل ◀'}</span></div>
-                    </div>`).join('') || '<div style="text-align:center;color:#64748b;padding:14px;">لا توجد فواتير بعد</div>';
-
-                document.getElementById('d-purchases').innerHTML = (latestData.recentPurchases || []).map(p => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong class="mono">${p.ref_no || '-'}</strong><strong class="mono" style="color:#fbbf24;">${num(p.total)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${p.party || '-'} • ${p.user_name || ''} • <span class="mono">${p.created_at || ''}</span></div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد مشتريات مسجلة</div>';
-                document.getElementById('d-expenses').innerHTML = (latestData.recentExpenses || []).map(e => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>${e.category}</strong><strong class="mono" style="color:#ff3b5c;">-${num(e.amount)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${e.description || ''} • ${e.user_name || ''}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد مصروفات</div>';
-                document.getElementById('d-shifts').innerHTML = (latestData.shifts || []).map(s => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>وردية #${s.id} (${s.user_name})</strong><span class="pill" style="${s.status==='open'?'':'background:rgba(148,163,184,0.18);color:#cbd5e1;border-color:#64748b;'}">${s.status==='open'?'مفتوحة':'مقفولة'}</span></div><div style="font-size:12px;color:#94a3b8;margin-top:4px;">المتوقع: <strong class="mono">${num(s.expected_cash)}</strong> • الفعلي: <strong class="mono">${s.actual_cash!=null?num(s.actual_cash):'-'}</strong> • الفرق: <strong class="mono">${s.diff_cash!=null?num(s.diff_cash):'-'}</strong></div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد ورديات</div>';
-                document.getElementById('d-treasury').innerHTML = (latestData.treasuryTxs || []).map(t => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong style="color:${t.type==='in'?'#00e676':'#ff3b5c'};">${t.type==='in'?'📥 وارد':'📤 منصرف'} (${t.source})</strong><strong class="mono">${t.type==='in'?'+':'-'}${num(t.amount)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${t.description || ''} • الرصيد بعد: <strong class="mono">${num(t.balance_after)}</strong></div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد حركات خزنة</div>';
-
-                const mSales = Number(latestData.monthSales) || 0, mExp = Number(latestData.monthExpenses) || 0;
-                document.getElementById('d-month-rep').innerHTML = `<div>📅 <strong>إجمالي مبيعات الشهر:</strong> <span class="mono" style="color:#00e676;">${num(mSales)} EGP</span></div><div>💸 <strong>مصروفات الشهر:</strong> <span class="mono" style="color:#ff3b5c;">${num(mExp)} EGP</span></div><div>💎 <strong>صافي الشهر التقريبي:</strong> <span class="mono" style="color:#fbbf24;">${num(mSales - mExp)} EGP</span></div>`;
-                document.getElementById('d-audit').innerHTML = (latestData.recentAudit || []).map((a, i) => `<div class="row-item" onclick="openAuditDetail(${i})"><strong style="color:#c084fc;">${a.action}</strong> — <span>${a.user_name}</span><div style="color:#94a3b8;font-size:12px;margin-top:3px;">${a.details || ''} • <span class="mono">${a.created_at || ''}</span></div></div>`).join('') || '<div style="color:#64748b;">لا توجد حركات</div>';
-
+                document.getElementById('d-summary-rep').innerHTML = `
+                    <div>📅 <strong>الشهر الحالي:</strong> مبيعات <span class="mono" style="color:#00e676;">${num(mS)}</span> • مصروفات <span class="mono" style="color:#ff3b5c;">${num(mE)}</span> • صافي <span class="mono" style="color:#fbbf24;">${num(mS - mE)} EGP</span></div>
+                    <div>📆 <strong>السنة الحالية:</strong> مبيعات <span class="mono" style="color:#00e676;">${num(yS)}</span> • مصروفات <span class="mono" style="color:#ff3b5c;">${num(yE)}</span> • صافي <span class="mono" style="color:#00e5ff;">${num(yS - yE)} EGP</span></div>`;
+                renderViews();
                 if (!refreshTimer) refreshTimer = setInterval(() => connectLive(false), 5000);
             } catch (e) { if (showErrors) alert('تعذر الاتصال: ' + e.message); }
         }
