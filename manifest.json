@@ -1,0 +1,25 @@
+{
+  "name": "FOX Live — VIP Business Monitor",
+  "short_name": "FOX Live",
+  "description": "متابعة مبيعاتك وخزنتك وفواتيرك لايف كل 5 ثواني من أي مكان",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040812",
+  "theme_color": "#00e5ff",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./assets/fox-logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/fox-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
