@@ -2,312 +2,550 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOX Live — مرآة نظامك الكاملة على الموبايل (VIP)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050b18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>FOX Live v2 — تطبيق التحكم الشامل للموبايل | FOX Systems</title>
+    <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
     <link rel="apple-touch-icon" href="./assets/fox-logo.jpg">
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#00e5ff">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { min-height: 100vh; background: radial-gradient(circle at top, #0d2142 0%, #040812 68%); color: #f1f5f9; font-family: 'Cairo', sans-serif; padding: 12px; overflow-x: hidden; }
-        .fox-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; display: flex; align-items: center; justify-content: center; }
-        .fox-bg img { width: 260px; height: 260px; border-radius: 50%; opacity: 0.08; filter: drop-shadow(0 0 36px #00e5ff); }
-        .wrap { position: relative; z-index: 2; max-width: 920px; margin: 0 auto; width: 100%; }
-        .brand { text-align: center; margin: 6px 0 14px; }
-        .brand img { width: 62px; height: 62px; border-radius: 50%; border: 2px solid #fbbf24; box-shadow: 0 0 22px rgba(251,191,36,0.4); }
-        .brand h1 { font-family: 'Changa'; font-size: clamp(20px, 4.8vw, 26px); color: #fbbf24; margin-top: 4px; }
-        .card { background: rgba(11,19,36,0.95); backdrop-filter: blur(12px); border: 1.5px solid rgba(0,229,255,0.3); border-radius: 18px; padding: 15px; margin-bottom: 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); width: 100%; overflow: hidden; }
-        .inp, .sel { width: 100%; background: #060c1a; color: #fff; border: 1.5px solid rgba(0,229,255,0.3); border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 13.5px; }
-        .btn { width: 100%; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, #fbbf24, #ff6b2b); color: #050914; font-weight: 900; font-size: 15px; cursor: pointer; font-family: inherit; }
-        .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
-        @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        .kpi { background: #0d1930; border: 1px solid rgba(0,229,255,0.2); border-radius: 14px; padding: 11px 8px; text-align: center; }
-        .kpi .l { font-size: 11.5px; color: #94a3b8; }
-        .kpi .v { font-family: 'Orbitron', sans-serif; font-size: clamp(14px, 3.2vw, 18px); font-weight: 900; margin-top: 4px; }
-        .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
-        .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
-        @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-        .tab-btn { background: #0d1930; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.14); padding: 9px 6px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; font-family: inherit; text-align: center; }
-        .tab-btn.active { background: linear-gradient(135deg, #00e5ff, #0284c7); color: #02131f; border-color: #00e5ff; }
-        .row-item { padding: 11px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 8px; cursor: pointer; word-wrap: break-word; }
-        .row-item:hover { border-color: #00e5ff; }
-        .mono { font-family: 'Orbitron', monospace; direction: ltr; unicode-bidi: embed; }
-        .pill { display: inline-block; background: rgba(0,230,118,0.15); color: #00e676; border: 1px solid rgba(0,230,118,0.4); border-radius: 99px; padding: 2px 10px; font-size: 11px; font-weight: 800; }
-        .modal-bg { position: fixed; inset: 0; background: rgba(2,6,14,0.86); backdrop-filter: blur(8px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 14px; }
-        .modal-card { background: #0b1428; border: 1.5px solid #00e5ff; border-radius: 18px; width: 100%; max-width: 500px; max-height: 86vh; overflow-y: auto; padding: 18px; }
+        :root {
+            --bg: #040814; --card: #0b1428; --card2: #111f3d; --acc: #00f2ff; --green: #00f59b;
+            --gold: #fbbf24; --red: #ff4d6d; --purple: #c06eff; --txt: #f8fafc; --muted: #94a3b8;
+            --border: rgba(0,242,255,0.22);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; background: radial-gradient(circle at top, #0d1d3d 0%, var(--bg) 62%); color: var(--txt); min-height: 100vh; padding-bottom: 84px; }
         .hidden { display: none !important; }
+        .mono { font-family: Consolas, monospace; direction: ltr; display: inline-block; }
+
+        .center-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-card { width: 100%; max-width: 430px; background: rgba(11,20,40,0.92); border: 1.5px solid var(--acc); border-radius: 26px; padding: 26px 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 36px rgba(0,242,255,0.18); text-align: center; }
+        .auth-logo { width: 78px; height: 78px; border-radius: 20px; border: 2.5px solid var(--acc); box-shadow: 0 0 24px var(--acc); margin-bottom: 12px; object-fit: cover; }
+        .inp { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1.5px solid rgba(148,163,184,0.28); background: #060c1a; color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; margin-bottom: 10px; outline: none; }
+        .inp:focus { border-color: var(--acc); box-shadow: 0 0 14px rgba(0,242,255,0.25); }
+        .btn { width: 100%; padding: 13px 16px; border-radius: 14px; border: none; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .12s; }
+        .btn:active { transform: scale(0.97); }
+        .btn-acc { background: linear-gradient(135deg, var(--acc), #0ea5e9); color: #031522; }
+        .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+        .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+        .btn-ghost { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; }
+        .btn-sm { width: auto; padding: 7px 13px; font-size: 12.5px; border-radius: 10px; }
+
+        .app-top { position: sticky; top: 0; z-index: 60; background: rgba(5,10,24,0.92); backdrop-filter: blur(12px); border-bottom: 1.5px solid var(--border); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .brand-row img { width: 38px; height: 38px; border-radius: 11px; border: 2px solid var(--acc); }
+        .conn-pill { font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+        .conn-lan { background: rgba(0,245,155,0.16); border: 1px solid #00f59b; color: #00f59b; }
+        .conn-cloud { background: rgba(0,242,255,0.16); border: 1px solid #00f2ff; color: #7df9ff; }
+
+        .wrap { max-width: 880px; margin: 0 auto; padding: 14px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+        @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+        .kpi { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 14px; position: relative; overflow: hidden; }
+        .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+        .kpi-val { font-size: 21px; font-weight: 900; margin-top: 4px; color: var(--acc); }
+        .card { background: var(--card); border: 1.5px solid rgba(255,255,255,0.09); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+        .card h3 { font-size: 16px; font-weight: 900; color: var(--acc); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .row-item { background: #070e1f; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+        .b-ok { background: rgba(0,245,155,0.16); color: #34d399; }
+        .b-err { background: rgba(255,77,109,0.18); color: #fda4af; }
+        .b-warn { background: rgba(251,191,36,0.18); color: #fde68a; }
+
+        .sys-pick-grid { display: grid; gap: 10px; margin-top: 14px; text-align: right; }
+        .sys-pick-btn { width: 100%; padding: 14px 16px; border-radius: 16px; background: #081226; border: 1.5px solid var(--acc); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-family: inherit; }
+        .sys-pick-btn:hover { background: #0f1f40; }
+
+        .bot-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 70; background: rgba(6,11,26,0.96); backdrop-filter: blur(14px); border-top: 1.5px solid var(--border); display: flex; justify-content: space-around; padding: 6px 4px 10px; }
+        .bn-item { background: none; border: none; color: #94a3b8; font-family: inherit; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 8px; border-radius: 12px; }
+        .bn-item span.ic { font-size: 20px; }
+        .bn-item.active { color: var(--acc); background: rgba(0,242,255,0.12); }
+
+        #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 9999; padding: 11px 22px; border-radius: 14px; background: #0f172a; border: 2px solid var(--acc); color: #fff; font-weight: 900; font-size: 13.5px; box-shadow: 0 12px 36px rgba(0,0,0,0.75); display: none; text-align: center; max-width: 90vw; }
+        .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 110px; padding-top: 10px; }
+        .cbar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+        .cbar { width: 100%; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--acc), #7b2ff7); min-height: 6px; transition: height .4s; }
+        video#cam-v { width: 100%; border-radius: 14px; background: #000; border: 2px solid var(--acc); max-height: 240px; object-fit: cover; display: none; margin-bottom: 8px; }
     </style>
 </head>
 <body>
-    <div class="fox-bg"><img src="./assets/fox-logo.jpg" alt="" onerror="this.style.display='none'"></div>
-    <div class="wrap">
-        <div class="brand">
-            <img src="./assets/fox-logo.jpg" alt="FOX Live" onerror="this.style.display='none'">
-            <h1>👑 FOX Live — نظامك بالكامل على موبايلك</h1>
-            <button id="pwa-install-btn" class="hidden" style="margin-top:8px; padding:7px 16px; border-radius:999px; border:1.5px solid #00e5ff; background:rgba(0,229,255,0.16); color:#fff; font-weight:800; font-size:12.5px; cursor:pointer; font-family:inherit;">📲 تثبيت تطبيق FOX Live على شاشة موبايلك</button>
-        </div>
-            <div style="font-size:12px; color:#94a3b8;">بحث باليوم والساعة والشهر والسنة • تحديث تلقائي كل 5 ثواني • نظام 12 ساعة (ص/م)</div>
-        </div>
+    <div id="toast"></div>
 
-        <div id="login-card" class="card">
-            <label style="font-size:12.5px; color:#94a3b8; display:block; margin-bottom:5px;">كود جهاز المحل / العيادة</label>
-            <input id="lv-code" class="inp mono" placeholder="FOX-XXXX-XXXX" style="text-transform:uppercase; margin-bottom:10px;">
-            <label style="font-size:12.5px; color:#94a3b8; display:block; margin-bottom:5px;">الرقم السري (PIN — افتراضي 1234)</label>
-            <input id="lv-pin" type="password" class="inp" value="1234" style="margin-bottom:12px;">
-            <button class="btn" onclick="connectLive(true)">⚡ اتصال ومتابعة لايف الآن</button>
-        </div>
-
-        <div id="vip-lock-card" class="card hidden" style="text-align:center; border-color:#fbbf24;">
-            <div style="font-size:38px; margin-bottom:8px;">🔒</div>
-            <h2 style="font-family:'Changa'; color:#fbbf24; margin-bottom:8px;">ميزة المتابعة اللايف متاحة لباقة VIP فقط!</h2>
-            <p id="vip-lock-msg" style="font-size:14px; color:#cbd5e1; margin-bottom:16px;"></p>
-            <a id="vip-wa-btn" href="https://wa.me/201558565832" target="_blank" class="btn" style="display:block; text-decoration:none; margin-bottom:10px;">💬 تواصل مع م/ السيد علام للترقية لباقة VIP</a>
-            <button onclick="disconnectLive()" style="background:#1e293b; color:#fff; border:none; border-radius:10px; padding:9px 18px; font-weight:800; cursor:pointer;">تجربة كود آخر</button>
-        </div>
-
-        <div id="dash" class="hidden">
-            <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <div>
-                    <div class="pill">● VIP متصل لايف (كل 5 ثواني)</div>
-                    <div id="d-shop" style="font-size:17px; font-weight:900; color:#00e5ff; margin-top:4px;"></div>
-                    <div id="d-time" style="font-size:11.5px; color:#94a3b8;"></div>
-                </div>
-                <button onclick="disconnectLive()" style="background:#1e293b; color:#f87171; border:1px solid rgba(248,113,113,0.4); border-radius:10px; padding:8px 14px; font-weight:800; cursor:pointer;">خروج</button>
-            </div>
-
-            <div class="kpis">
-                <div class="kpi"><div class="l">مبيعات اليوم</div><div class="v" id="d-sales" style="color:#00e676;">0</div></div>
-                <div class="kpi"><div class="l">رصيد الخزنة</div><div class="v" id="d-treas" style="color:#00e5ff;">0</div></div>
-                <div class="kpi"><div class="l">مصروفات اليوم</div><div class="v" id="d-exp" style="color:#ff3b5c;">0</div></div>
-                <div class="kpi"><div class="l">صافي اليوم</div><div class="v" id="d-net" style="color:#fbbf24;">0</div></div>
-            </div>
-
-            <!-- Global Search + Day / Hour / Month / Year Filter Bar -->
-            <div class="card">
-                <div class="filter-grid">
-                    <input id="f-q" class="inp" placeholder="🔍 بحث (عميل، فاتورة، صنف، كاشير...)" oninput="renderViews()">
-                    <select id="f-period" class="sel" onchange="renderViews()">
-                        <option value="all">📅 كل السجلات</option>
-                        <option value="today">📅 اليوم فقط</option>
-                        <option value="month">🗓️ هذا الشهر</option>
-                        <option value="year">📆 هذه السنة</option>
-                    </select>
-                    <input id="f-date" type="date" class="inp" title="تاريخ محدد" onchange="renderViews()">
-                    <select id="f-hour" class="sel" onchange="renderViews()">
-                        <option value="">🕐 كل الساعات</option>
-                        <option value="00">12 ص</option><option value="01">01 ص</option><option value="02">02 ص</option><option value="03">03 ص</option>
-                        <option value="04">04 ص</option><option value="05">05 ص</option><option value="06">06 ص</option><option value="07">07 ص</option>
-                        <option value="08">08 ص</option><option value="09">09 ص</option><option value="10">10 ص</option><option value="11">11 ص</option>
-                        <option value="12">12 م</option><option value="13">01 م</option><option value="14">02 م</option><option value="15">03 م</option>
-                        <option value="16">04 م</option><option value="17">05 م</option><option value="18">06 م</option><option value="19">07 م</option>
-                        <option value="20">08 م</option><option value="21">09 م</option><option value="22">10 م</option><option value="23">11 م</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="tabs">
-                <button id="tb-inv" class="tab-btn active" onclick="switchTab('inv')">🧾 الفواتير</button>
-                <button id="tb-pur" class="tab-btn" onclick="switchTab('pur')">📥 مشتريات ومصروفات</button>
-                <button id="tb-trs" class="tab-btn" onclick="switchTab('trs')">🏦 الخزنة والورديات</button>
-                <button id="tb-stk" class="tab-btn" onclick="switchTab('stk')">📦 المخزن</button>
-                <button id="tb-cus" class="tab-btn" onclick="switchTab('cus')">👥 العملاء/الآجل</button>
-                <button id="tb-rep" class="tab-btn" onclick="switchTab('rep')">📊 التقارير والرقابة</button>
-            </div>
-
-            <div id="box-inv" class="card"><div id="d-invoices"></div></div>
-            <div id="box-pur" class="card hidden"><h3 style="color:#00e5ff;font-size:15px;margin-bottom:8px;">📥 فواتير المشتريات / المعامل</h3><div id="d-purchases"></div><h3 style="color:#ff3b5c;font-size:15px;margin:14px 0 8px;">💸 المصروفات</h3><div id="d-expenses"></div></div>
-            <div id="box-trs" class="card hidden"><h3 style="color:#fbbf24;font-size:15px;margin-bottom:8px;">🔐 الورديات</h3><div id="d-shifts"></div><h3 style="color:#00e676;font-size:15px;margin:14px 0 8px;">🏦 حركة الخزنة</h3><div id="d-treasury"></div></div>
-            <div id="box-stk" class="card hidden"><h3 style="color:#00e5ff;font-size:15px;margin-bottom:8px;">📦 جرد المخزن والنواقص</h3><div id="d-stock"></div></div>
-            <div id="box-cus" class="card hidden"><h3 style="color:#fbbf24;font-size:15px;margin-bottom:8px;">👥 العملاء / المرضى والمديونيات</h3><div id="d-customers"></div></div>
-            <div id="box-rep" class="card hidden"><div id="d-summary-rep" style="background:#081122;border:1px solid rgba(0,229,255,0.25);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13.5px;line-height:2;"></div><h3 style="color:#c084fc;font-size:15px;margin-bottom:8px;">🛡️ سجل الرقابة (اضغط للتفاصيل)</h3><div id="d-audit"></div></div>
+    <div id="scr-login" class="center-screen">
+        <div class="auth-card">
+            <img src="./assets/fox-logo.jpg" class="auth-logo" alt="FOX">
+            <h1 style="font-size:24px;font-weight:900;color:var(--acc);margin-bottom:4px;">FOX Live v2 👑</h1>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">تطبيق التحكم الشامل ثنائي الاتجاه من موبايلك — اتصال تلقائي (LAN داخل المحل / سحابي من أي مكان في العالم!)</p>
+            <input id="lv-code" class="inp mono" placeholder="FOX-XXXX-XXXX" style="text-align:center;text-transform:uppercase;">
+            <input id="lv-pin" class="inp mono" type="password" placeholder="الرقم السري (PIN المدير أو الموظف)" style="text-align:center;">
+            <button class="btn btn-acc" onclick="doLogin()">🚀 دخول للسيستم الآن</button>
+            <button id="btn-pwa-install" class="btn btn-green hidden" style="margin-top:10px;" onclick="installPWA()">📲 تثبيت FOX Live كتطبيق على شاشة موبايلك</button>
+            <div id="login-err" style="color:#fda4af;font-size:13px;font-weight:800;margin-top:10px;"></div>
         </div>
     </div>
 
-    <div id="det-modal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')"><div class="modal-card" id="det-body"></div></div>
+    <div id="scr-picker" class="center-screen hidden">
+        <div class="auth-card">
+            <img src="./assets/fox-logo.jpg" class="auth-logo" alt="FOX">
+            <h2 style="font-size:21px;font-weight:900;color:var(--acc);">تم اكتشاف أكتر من سيستم على جهازك! ⚡</h2>
+            <p style="font-size:13px;color:var(--muted);margin-top:4px;">اختر السيستم اللي عايز تفتحه وتتحكم فيه دلوقتي من موبايلك:</p>
+            <div id="picker-list" class="sys-pick-grid"></div>
+            <button class="btn btn-ghost" style="margin-top:14px;" onclick="logout()">↩️ تغيير كود الجهاز</button>
+        </div>
+    </div>
+
+    <div id="scr-app" class="hidden">
+        <header class="app-top">
+            <div class="brand-row">
+                <img src="./assets/fox-logo.jpg" alt="FOX">
+                <div style="min-width:0;">
+                    <div id="hdr-title" style="font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FOX Live</div>
+                    <div id="hdr-role" style="font-size:11px;color:var(--muted);">المدير العام</div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+                <span id="conn-badge" class="conn-pill conn-cloud">🔵 سحابي</span>
+                <button id="btn-switch-sys" class="btn btn-ghost btn-sm hidden" onclick="showPicker()">🔄 تبديل</button>
+                <button class="btn btn-ghost btn-sm" onclick="logout()">خروج</button>
+            </div>
+        </header>
+
+        <div class="wrap">
+            <div id="pane-home">
+                <div class="kpi-grid">
+                    <div class="kpi"><div class="kpi-lbl" id="lbl-sales">مبيعات اليوم</div><div id="k-sales" class="kpi-val">0 ج.م</div></div>
+                    <div class="kpi"><div class="kpi-lbl">رصيد الخزنة</div><div id="k-cash" class="kpi-val" style="color:var(--green);">0 ج.م</div></div>
+                    <div class="kpi"><div class="kpi-lbl">مصروفات اليوم</div><div id="k-exp" class="kpi-val" style="color:var(--red);">0 ج.م</div></div>
+                    <div class="kpi"><div class="kpi-lbl">مبيعات الشهر</div><div id="k-mon" class="kpi-val" style="color:var(--gold);">0 ج.م</div></div>
+                </div>
+
+                <div class="card">
+                    <h3><span>📊 تحليل المبيعات (آخر 7 أيام)</span><span id="growth-badge" class="badge b-ok">+0%</span></h3>
+                    <div id="chart-bars" class="chart-bars"></div>
+                </div>
+
+                <div class="card" id="owner-quick-card">
+                    <h3>⚡ أوامر فورية بتسمّع على كمبيوتر المحل</h3>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <button class="btn btn-acc btn-sm" style="width:100%;" onclick="promptCashierAlert()">📢 إرسال تنبيه للكاشير</button>
+                        <button class="btn btn-green btn-sm" style="width:100%;" onclick="switchTab('ops')">💸 تسجيل مصروف</button>
+                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="toggleHappyHourRemote()">🔥 تشغيل/إيقاف Happy Hour</button>
+                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="switchTab('scan')">📷 سكانر الباركود (HTTPS)</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><span id="lbl-recent">🧾 أحدث الفواتير</span><span id="last-sync" style="font-size:11px;color:var(--muted);">--</span></h3>
+                    <div id="recent-list"></div>
+                </div>
+            </div>
+
+            <div id="pane-inv" class="hidden">
+                <div class="card">
+                    <h3 id="lbl-inv-title">📦 الأصناف وتعديل الأسعار عن بُعد</h3>
+                    <input id="inv-q" class="inp" placeholder="🔍 ابحث باسم الصنف أو الباركود..." oninput="renderInv()">
+                    <div id="inv-list"></div>
+                </div>
+            </div>
+
+            <div id="pane-ops" class="hidden">
+                <div class="card" id="box-add-exp">
+                    <h3>💸 تسجيل مصروف فوري على السيستم</h3>
+                    <input id="exp-cat" class="inp" placeholder="البند (مثال: كهرباء، نثريات، إيجار)" value="نثريات">
+                    <input id="exp-amt" class="inp" type="number" placeholder="المبلغ بالجنيه *">
+                    <input id="exp-desc" class="inp" placeholder="ملاحظة / تفاصيل المصروف">
+                    <button class="btn btn-green" onclick="submitExpense()">✅ تسجيل المصروف وتسميعه على الكمبيوتر</button>
+                </div>
+                <div class="card">
+                    <h3>📋 أحدث المصروفات</h3>
+                    <div id="exp-list"></div>
+                </div>
+            </div>
+
+            <div id="pane-scan" class="hidden">
+                <div class="card" style="text-align:center;">
+                    <h3 style="justify-content:center;">📷 سكانر الباركود المباشر (HTTPS)</h3>
+                    <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">امسح أي باركود بكاميرا موبايلك — ينزل فوراً في فاتورة الكاشير على الكمبيوتر!</p>
+                    <video id="cam-v" autoplay playsinline muted></video>
+                    <div id="cam-msg" style="font-size:12px;color:var(--gold);margin-bottom:8px;">اضغط تشغيل الكاميرا أو اكتب الباركود</div>
+                    <button class="btn btn-acc" onclick="startLiveScanner()">📷 تشغيل الكاميرا المباشرة</button>
+                    <input id="scan-bc" class="inp mono" placeholder="أو اكتب الباركود واضغط إرسال..." style="margin-top:10px;text-align:center;" onkeydown="if(event.key==='Enter')pushScan()">
+                    <button class="btn btn-green" onclick="pushScan()">⚡ إرسال الباركود للكاشير</button>
+                </div>
+            </div>
+
+            <div id="pane-admin" class="hidden">
+                <div class="card">
+                    <h3>🗑️ سجل المحذوفات (المحذوف)</h3>
+                    <div id="trash-list"></div>
+                </div>
+                <div class="card" id="box-team">
+                    <h3>👥 صلاحيات فريق العمل على الموبايل</h3>
+                    <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">أضف رقم سري خاص لكل موظف وحدد الشاشات والأكشنز المسموحله بيها على الموبايل:</p>
+                    <input id="tm-name" class="inp" placeholder="اسم الموظف / المشرف">
+                    <input id="tm-pin" class="inp mono" placeholder="الرقم السري الخاص به (مثلاً 5566)">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;font-size:13px;">
+                        <label><input type="checkbox" id="tm-p-sales" checked> مشاهدة المبيعات</label>
+                        <label><input type="checkbox" id="tm-p-price"> تعديل الأسعار</label>
+                        <label><input type="checkbox" id="tm-p-exp"> تسجيل مصروفات</label>
+                        <label><input type="checkbox" id="tm-p-del"> حذف حركات</label>
+                    </div>
+                    <button class="btn btn-acc" onclick="addTeamMember()">➕ حفظ وإضافة الموظف</button>
+                    <div id="team-list" style="margin-top:12px;"></div>
+                </div>
+                <div class="card" id="box-reset" style="border-color:rgba(255,77,109,0.55);background:rgba(127,29,29,0.18);">
+                    <h3 style="color:#fda4af;">🔄 تصفير السيستم بالكامل من الموبايل</h3>
+                    <p style="font-size:12.5px;color:#fecaca;margin-bottom:10px;">يمسح كل الداتا بالكامل ولا يترك إلا التفعيل وحساب المدير ويسجل العملية في «المحذوف».</p>
+                    <input id="rst-in" class="inp" placeholder='اكتب كلمة "تصفير" للتأكيد'>
+                    <button class="btn btn-red" onclick="runRemoteReset()">⚠️ تصفير السيستم الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bot-nav">
+            <button class="bn-item active" data-t="home" onclick="switchTab('home')"><span class="ic">📊</span><span>الرئيسية</span></button>
+            <button class="bn-item" data-t="inv" onclick="switchTab('inv')"><span class="ic" id="nav-inv-ic">📦</span><span id="nav-inv-lbl">الأصناف</span></button>
+            <button class="bn-item" data-t="ops" onclick="switchTab('ops')"><span class="ic">💸</span><span>المصروفات</span></button>
+            <button class="bn-item" data-t="scan" onclick="switchTab('scan')"><span class="ic">📷</span><span>السكانر</span></button>
+            <button class="bn-item" data-t="admin" id="bn-admin" onclick="switchTab('admin')"><span class="ic">🛡️</span><span>الإدارة</span></button>
+        </nav>
+    </div>
 
     <script>
-        const PROJ = 'fox-systems-store';
-        const num = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const fmt12 = (str) => {
-            if (!str) return '-';
-            return String(str).replace(/(\d{4}-\d{2}-\d{2})?[ T]?([0-2]\d):([0-5]\d)(:[0-5]\d)?/, (_, d, h, m) => {
-                const hh = parseInt(h, 10); const ap = hh >= 12 ? 'م' : 'ص';
-                return `${d ? d + ' ' : ''}${String(hh % 12 || 12).padStart(2, '0')}:${m} ${ap}`;
-            });
+        const FB_BASE = 'https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents/fox_live';
+        const THEMES = {
+            'FOX-POS':    { acc: '#00f2ff', icon: '🛒', name: 'FOX POS — الكاشير والمخازن', invLbl: 'المخزن والأسعار', invIc: '📦', recLbl: '🧾 أحدث فواتير البيع', salesLbl: 'مبيعات اليوم' },
+            'FOX-CAFE':   { acc: '#ffb703', icon: '☕', name: 'FOX Cafe — الكافيه والمطعم', invLbl: 'المنيو والأسعار', invIc: '🍽️', recLbl: '☕ أحدث الأوردرات', salesLbl: 'مبيعات الصالة والدليفري' },
+            'FOX-CYBER':  { acc: '#c06eff', icon: '🎮', name: 'FOX Cyber — البلايستيشن والسايبر', invLbl: 'البوفيه والأسعار', invIc: '🥤', recLbl: '🎮 أحدث الجلسات', salesLbl: 'إيراد الغرف والبوفيه' },
+            'FOX-MOBILE': { acc: '#00f59b', icon: '📱', name: 'FOX Mobile — الموبايل والصيانة', invLbl: 'المخزن والأسعار', invIc: '📱', recLbl: '🔧 أحدث المبيعات والصيانة', salesLbl: 'إيرادات اليوم' },
+            'FOX-DENTAL': { acc: '#38bdf8', icon: '🦷', name: 'FOX Dental — عيادة الأسنان', invLbl: 'المستلزمات', invIc: '🦷', recLbl: '🦷 أحدث الدفعات والكشوفات', salesLbl: 'تحصيلات اليوم' },
         };
 
-        let refreshTimer = null, latestData = null;
-        const params = new URLSearchParams(location.search);
-        const saved = JSON.parse(localStorage.getItem('fox_live_creds') || 'null');
-        document.getElementById('lv-code').value = params.get('code') || saved?.code || '';
-        document.getElementById('lv-pin').value = saved?.pin || '1234';
+        let SESSION = { code: '', pin: '', adminPin: '', isAdmin: true, actor: 'المدير العام', perms: { sales: true, price: true, exp: true, del: true }, systems: [], activeSys: null, data: null, mode: 'CLOUD', lanUrl: '' };
+        let pollTimer = null, deferredPrompt = null;
 
-        function switchTab(t) {
-            ['inv','pur','trs','stk','cus','rep'].forEach(k => {
-                document.getElementById('box-' + k).classList.toggle('hidden', k !== t);
-                document.getElementById('tb-' + k).classList.toggle('active', k === t);
-            });
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('btn-pwa-install')?.classList.remove('hidden'); });
+        window.installPWA = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; };
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+        function toast(msg, color = 'var(--acc)') {
+            const t = document.getElementById('toast');
+            t.style.borderColor = color; t.textContent = msg; t.style.display = 'block';
+            clearTimeout(window._tt); window._tt = setTimeout(() => { t.style.display = 'none'; }, 3400);
+        }
+        const num = (n) => Number(n || 0).toLocaleString('en-US');
+
+        async function fetchDoc(docId) {
+            const r = await fetch(`${FB_BASE}/${encodeURIComponent(docId)}`);
+            if (!r.ok) return null;
+            return await r.json();
         }
 
-        function matchFilter(dtStr, searchHaystack) {
-            const q = (document.getElementById('f-q')?.value || '').toLowerCase().trim();
-            const per = document.getElementById('f-period')?.value || 'all';
-            const specDate = document.getElementById('f-date')?.value || '';
-            const specHr = document.getElementById('f-hour')?.value || '';
-            if (q && !String(searchHaystack || '').toLowerCase().includes(q)) return false;
-            const dt = String(dtStr || '');
-            const today = new Date().toISOString().slice(0, 10);
-            if (specDate && !dt.startsWith(specDate)) return false;
-            if (!specDate) {
-                if (per === 'today' && !dt.startsWith(today)) return false;
-                if (per === 'month' && !dt.startsWith(today.slice(0, 7))) return false;
-                if (per === 'year' && !dt.startsWith(today.slice(0, 4))) return false;
+        async function doLogin(silent = false) {
+            const code = (document.getElementById('lv-code').value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            const pin = (document.getElementById('lv-pin').value || '').trim();
+            const err = document.getElementById('login-err');
+            if (!code || !pin) { err.textContent = 'أدخل كود الجهاز والرقم السري'; return; }
+            err.textContent = '⏳ جاري الاتصال بالسيستم...';
+            try {
+                const doc = await fetchDoc(code);
+                if (!doc || !doc.fields) { err.textContent = '❌ كود الجهاز غير مسجل في السحابة بعد — افتح تاب السحابة VIP في السيستم واضغط مزامنة الآن'; return; }
+                const f = doc.fields;
+                const adminPin = String(f.pin?.stringValue || '1234');
+                let rootPayload = {};
+                try { rootPayload = JSON.parse(f.payloadJson?.stringValue || '{}'); } catch {}
+
+                let isAdmin = (pin === adminPin);
+                let actor = 'المدير العام';
+                let perms = { sales: true, price: true, exp: true, del: true };
+                if (!isAdmin) {
+                    const team = Array.isArray(rootPayload.mobileTeam) ? rootPayload.mobileTeam : [];
+                    const mem = team.find(m => String(m.pin) === pin);
+                    if (!mem) { err.textContent = '❌ الرقم السري (PIN) غير صحيح!'; return; }
+                    actor = mem.name || 'موظف';
+                    perms = mem.perms || { sales: true };
+                }
+
+                const systems = [];
+                for (const k of Object.keys(f)) {
+                    if (k.startsWith('sys_') && f[k]?.stringValue) {
+                        try { systems.push(JSON.parse(f[k].stringValue)); } catch {}
+                    }
+                }
+                if (!systems.length && rootPayload.productCode) {
+                    systems.push({ productCode: rootPayload.productCode, productName: rootPayload.productName || rootPayload.productCode, shopName: rootPayload.shopName || '', lanUrl: rootPayload.lanUrl || '', docId: code });
+                }
+
+                SESSION = { ...SESSION, code, pin, adminPin, isAdmin, actor, perms, systems };
+                localStorage.setItem('fox_live_v2_auth', JSON.stringify({ code, pin }));
+                err.textContent = '';
+
+                if (systems.length > 1) showPicker();
+                else await openSystem(systems[0]);
+            } catch (e) { err.textContent = '❌ خطأ في الاتصال: ' + e.message; }
+        }
+
+        function showPicker() {
+            clearInterval(pollTimer);
+            document.getElementById('scr-login').classList.add('hidden');
+            document.getElementById('scr-app').classList.add('hidden');
+            document.getElementById('scr-picker').classList.remove('hidden');
+            document.getElementById('picker-list').innerHTML = SESSION.systems.map((s, idx) => {
+                const th = THEMES[s.productCode] || THEMES['FOX-POS'];
+                return `<button class="sys-pick-btn" style="border-color:${th.acc};" onclick="openSystem(SESSION.systems[${idx}])">
+                    <div><div style="font-size:17px;font-weight:900;color:${th.acc};">${th.icon} ${s.shopName || th.name}</div><div style="font-size:12px;color:#94a3b8;">${th.name}</div></div>
+                    <span style="font-size:20px;">⬅️</span>
+                </button>`;
+            }).join('');
+        }
+
+        async function detectConnectionMode(lanUrl) {
+            if (!lanUrl) return 'CLOUD';
+            try {
+                const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 1400);
+                const r = await fetch(`${lanUrl}/api/pro/remote/ping`, { signal: ctrl.signal });
+                clearTimeout(tm);
+                if (r.ok) return 'LAN';
+            } catch {}
+            return 'CLOUD';
+        }
+
+        async function openSystem(sys) {
+            SESSION.activeSys = sys;
+            SESSION.lanUrl = sys.lanUrl || '';
+            const th = THEMES[sys.productCode] || THEMES['FOX-POS'];
+            document.documentElement.style.setProperty('--acc', th.acc);
+            document.getElementById('hdr-title').textContent = `${th.icon} ${sys.shopName || th.name}`;
+            document.getElementById('hdr-role').textContent = SESSION.isAdmin ? '👑 المدير العام (صلاحيات كاملة)' : `👤 ${SESSION.actor}`;
+            document.getElementById('lbl-sales').textContent = th.salesLbl;
+            document.getElementById('lbl-recent').textContent = th.recLbl;
+            document.getElementById('lbl-inv-title').textContent = `${th.invIc} ${th.invLbl} (تعديل فوري عن بُعد)`;
+            document.getElementById('nav-inv-ic').textContent = th.invIc;
+            document.getElementById('nav-inv-lbl').textContent = th.invLbl.split(' ')[0];
+            document.getElementById('btn-switch-sys').classList.toggle('hidden', SESSION.systems.length < 2);
+            document.getElementById('bn-admin').classList.toggle('hidden', !SESSION.isAdmin);
+            document.getElementById('owner-quick-card').classList.toggle('hidden', !SESSION.isAdmin);
+            document.getElementById('box-add-exp').classList.toggle('hidden', !(SESSION.isAdmin || SESSION.perms.exp));
+
+            document.getElementById('scr-login').classList.add('hidden');
+            document.getElementById('scr-picker').classList.add('hidden');
+            document.getElementById('scr-app').classList.remove('hidden');
+
+            await refreshData();
+            SESSION.mode = await detectConnectionMode(SESSION.lanUrl);
+            updateConnBadge();
+            clearInterval(pollTimer);
+            pollTimer = setInterval(refreshData, 5000);
+        }
+
+        function updateConnBadge() {
+            const b = document.getElementById('conn-badge');
+            if (SESSION.mode === 'LAN') { b.className = 'conn-pill conn-lan'; b.textContent = '🟢 اتصال محلي LAN'; }
+            else { b.className = 'conn-pill conn-cloud'; b.textContent = '🔵 اتصال سحابي 2-Way'; }
+        }
+
+        async function refreshData() {
+            if (!SESSION.activeSys) return;
+            try {
+                const doc = await fetchDoc(SESSION.activeSys.docId || SESSION.code);
+                if (!doc?.fields?.payloadJson?.stringValue) return;
+                const d = JSON.parse(doc.fields.payloadJson.stringValue);
+                SESSION.data = d;
+                if (d.lanUrl) SESSION.lanUrl = d.lanUrl;
+                renderAll();
+                document.getElementById('last-sync').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG');
+            } catch {}
+        }
+
+        function renderAll() {
+            const d = SESSION.data || {};
+            document.getElementById('k-sales').textContent = `${num(d.todaySales)} ج.م`;
+            document.getElementById('k-cash').textContent = `${num(d.treasuryBalance)} ج.م`;
+            document.getElementById('k-exp').textContent = `${num(d.todayExpenses)} ج.م`;
+            document.getElementById('k-mon').textContent = `${num(d.monthSales)} ج.م`;
+
+            const byDay = {};
+            for (let i = 6; i >= 0; i--) { const dt = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10); byDay[dt] = 0; }
+            (d.recentInvoices || []).forEach(inv => {
+                const day = String(inv.created_at || '').slice(0, 10);
+                if (byDay[day] !== undefined) byDay[day] += Number(inv.total || 0);
+            });
+            const days = Object.keys(byDay), vals = Object.values(byDay), maxV = Math.max(1, ...vals);
+            const todayV = vals[vals.length - 1] || 0, yestV = vals[vals.length - 2] || 0;
+            const pct = yestV > 0 ? Math.round(((todayV - yestV) / yestV) * 100) : (todayV > 0 ? 100 : 0);
+            const gb = document.getElementById('growth-badge');
+            gb.textContent = `${pct >= 0 ? '📈 +' : '📉 '}${pct}% عن إمبارح`;
+            gb.className = `badge ${pct >= 0 ? 'b-ok' : 'b-err'}`;
+            document.getElementById('chart-bars').innerHTML = days.map((dy, i) => `<div class="cbar-wrap"><div style="font-size:10px;color:#cbd5e1;">${vals[i] > 0 ? num(vals[i]) : ''}</div><div class="cbar" style="height:${Math.max(8, Math.round((vals[i] / maxV) * 82))}px;"></div><div style="font-size:10px;color:#94a3b8;">${dy.slice(5)}</div></div>`).join('');
+
+            const delTable = d.productCode === 'FOX-CAFE' ? 'orders' : d.productCode === 'FOX-CYBER' ? 'sessions' : 'sales';
+            const canDel = SESSION.isAdmin || SESSION.perms.del;
+            document.getElementById('recent-list').innerHTML = (d.recentInvoices || []).slice(0, 20).map(inv => `
+                <div class="row-item">
+                    <div>
+                        <div style="font-weight:900;font-size:14px;">${inv.invoice_no || inv.ref_no || '#' + inv.id} — <span style="color:var(--green);">${num(inv.total)} ج.م</span></div>
+                        <div style="font-size:11.5px;color:var(--muted);">👤 ${inv.user_name || '-'} • 🕒 ${String(inv.created_at || '').slice(0, 16)}</div>
+                    </div>
+                    ${canDel && inv.id ? `<button class="btn btn-red btn-sm" onclick="remoteDelete('${delTable}',${inv.id})">🗑️ حذف</button>` : ''}
+                </div>`).join('') || '<div style="text-align:center;color:var(--muted);padding:18px;">لا توجد فواتير مسجلة بعد</div>';
+
+            renderInv();
+
+            document.getElementById('exp-list').innerHTML = (d.recentExpenses || []).slice(0, 20).map(e => `
+                <div class="row-item">
+                    <div><div style="font-weight:800;">${e.category || 'مصروف'} — <span style="color:var(--red);">${num(e.amount)} ج.م</span></div><div style="font-size:11.5px;color:var(--muted);">${e.description || ''} • ${e.user_name || ''}</div></div>
+                    ${canDel && e.id ? `<button class="btn btn-red btn-sm" onclick="remoteDelete('expenses',${e.id})">🗑️</button>` : ''}
+                </div>`).join('') || '<div style="text-align:center;color:var(--muted);padding:14px;">لا توجد مصروفات</div>';
+
+            document.getElementById('trash-list').innerHTML = (d.trashLog || []).map(r => `
+                <div class="row-item" style="border-color:rgba(255,77,109,0.28);">
+                    <div><span class="badge b-err">${r.entity_type}</span> <strong style="font-size:13px;">${r.summary}</strong><div style="font-size:11px;color:#fbbf24;margin-top:3px;">👤 ${r.deleted_by} • 🕒 ${r.deleted_at}</div></div>
+                    <div style="color:var(--acc);font-weight:900;">${num(r.amount)} ج.م</div>
+                </div>`).join('') || '<div style="text-align:center;color:var(--muted);padding:14px;">لا توجد محذوفات حتى الآن ✅</div>';
+
+            const team = Array.isArray(d.mobileTeam) ? d.mobileTeam : [];
+            document.getElementById('team-list').innerHTML = team.map((m, i) => `
+                <div class="row-item">
+                    <div><strong>👤 ${m.name}</strong> <span class="mono" style="color:var(--gold);font-size:12px;">(PIN: ${m.pin})</span><div style="font-size:11px;color:var(--muted);">${Object.entries(m.perms||{}).filter(([,v])=>v).map(([k])=>k).join(' • ')}</div></div>
+                    <button class="btn btn-red btn-sm" onclick="removeTeamMember(${i})">حذف</button>
+                </div>`).join('');
+        }
+
+        function renderInv() {
+            const d = SESSION.data || {};
+            const q = (document.getElementById('inv-q')?.value || '').toLowerCase().trim();
+            const canEdit = SESSION.isAdmin || SESSION.perms.price;
+            const list = (d.inventory || []).filter(x => !q || String(x.name || '').toLowerCase().includes(q) || String(x.barcode || '').includes(q));
+            document.getElementById('inv-list').innerHTML = list.slice(0, 40).map(p => `
+                <div class="row-item">
+                    <div><div style="font-weight:900;font-size:14px;">${p.name}</div><div style="font-size:12px;color:var(--muted);">السعر: <strong style="color:var(--green);">${num(p.sale_price)} ج.م</strong> • الرصيد: <strong style="color:var(--gold);">${p.stock ?? '-'}</strong></div></div>
+                    ${canEdit && p.id ? `<button class="btn btn-acc btn-sm" onclick="editItemPrice(${p.id}, '${String(p.name).replace(/'/g,'')}', ${Number(p.sale_price||0)}, ${Number(p.stock||0)})">✏️ تعديل</button>` : ''}
+                </div>`).join('') || '<div style="text-align:center;color:var(--muted);padding:16px;">لا توجد أصناف</div>';
+        }
+
+        async function sendRemoteAction(type, payload) {
+            toast('⏳ جاري تنفيذ الأمر على جهاز المحل...', '#fbbf24');
+            if (SESSION.mode === 'LAN' && SESSION.lanUrl) {
+                try {
+                    const r = await fetch(`${SESSION.lanUrl}/api/pro/remote/exec`, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ type, payload, actor: SESSION.actor, pin: SESSION.adminPin }),
+                    });
+                    const j = await r.json();
+                    if (r.ok && j.ok) { toast('✅ (LAN فوري) ' + j.msg, '#00f59b'); setTimeout(refreshData, 500); return true; }
+                } catch { SESSION.mode = 'CLOUD'; updateConnBadge(); }
             }
-            if (specHr) {
-                const m = dt.match(/[ T]([0-2]\d):/);
-                if (!m || m[1] !== specHr) return false;
+            const pCode = SESSION.activeSys.productCode;
+            const cmdDocId = `${SESSION.code}__${pCode}__cmd`;
+            const cmdId = String(Date.now());
+            const body = {
+                fields: {
+                    status: { stringValue: 'pending' },
+                    cmdId: { stringValue: cmdId },
+                    pin: { stringValue: SESSION.adminPin },
+                    cmdJson: { stringValue: JSON.stringify({ type, payload, actor: SESSION.actor }) },
+                    createdAt: { stringValue: new Date().toISOString() },
+                },
+            };
+            const r = await fetch(`${FB_BASE}/${encodeURIComponent(cmdDocId)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            if (!r.ok) { toast('❌ تعذر إرسال الأمر للسحابة', '#ff4d6d'); return false; }
+            for (let i = 0; i < 10; i++) {
+                await new Promise(res => setTimeout(res, 1100));
+                const ack = await fetchDoc(cmdDocId);
+                if (ack?.fields?.cmdId?.stringValue === cmdId && ack.fields.status?.stringValue === 'done') {
+                    const ok = ack.fields.ok?.booleanValue;
+                    toast((ok ? '✅ (سحابي) ' : '❌ ') + (ack.fields.msg?.stringValue || 'تم التنفيذ'), ok ? '#00f59b' : '#ff4d6d');
+                    setTimeout(refreshData, 600);
+                    return ok;
+                }
             }
+            toast('📡 تم إرسال الأمر — سيُنفذ تلقائياً فور اتصال جهاز المحل بالإنترنت!', '#00f2ff');
             return true;
         }
 
-        function showModal(html) { document.getElementById('det-body').innerHTML = html; document.getElementById('det-modal').classList.remove('hidden'); }
-        function openInvoiceDetail(inv) {
-            let itemsHtml = '';
-            if (inv.items_raw) {
-                try {
-                    const arr = JSON.parse(inv.items_raw);
-                    if (arr.length) itemsHtml = `<div style="margin:12px 0;background:#070e1d;border-radius:10px;padding:10px;"><div style="font-size:12px;color:#00e5ff;font-weight:800;margin-bottom:6px;">الأصناف والكميات والأسعار:</div>${arr.map(i => `<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>${i.name || i.title} × <strong>${i.qty || 1}</strong></span><strong class="mono">${num((i.price || i.unit_price || 0) * (i.qty || 1))} EGP</strong></div>`).join('')}</div>`;
-                } catch {}
+        async function editItemPrice(id, name, curPrice, curStock) {
+            const np = prompt(`تعديل سعر البيع لـ (${name}):`, curPrice);
+            if (np === null) return;
+            const ns = prompt(`تعديل الرصيد بالمخزن لـ (${name}):`, curStock);
+            await sendRemoteAction('UPDATE_PRICE', { id, price: Number(np), stock: ns !== null ? Number(ns) : undefined });
+        }
+        async function submitExpense() {
+            const category = document.getElementById('exp-cat').value.trim() || 'نثريات';
+            const amount = Number(document.getElementById('exp-amt').value || 0);
+            const description = document.getElementById('exp-desc').value.trim();
+            if (amount <= 0) return toast('⚠️ اكتب مبلغ صحيح', '#fbbf24');
+            if (await sendRemoteAction('ADD_EXPENSE', { category, amount, description })) {
+                document.getElementById('exp-amt').value = ''; document.getElementById('exp-desc').value = '';
             }
-            if (!itemsHtml && inv.summary) itemsHtml = `<div style="margin:12px 0;background:#070e1d;border-radius:10px;padding:10px;font-size:13px;">${inv.summary}</div>`;
-            showModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="color:#00e5ff;font-family:'Changa';">🧾 فاتورة <span class="mono">${inv.ref_no || ''}</span></h3><button style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;" onclick="document.getElementById('det-modal').classList.add('hidden')">&times;</button></div><div style="font-size:13.5px;line-height:1.9;"><div><strong>العميل / المريض:</strong> ${inv.customer || 'عميل نقدي'}</div><div><strong>الكاشير:</strong> ${inv.user_name || '-'} • <strong>الدفع:</strong> ${inv.payment_method || 'cash'}</div><div><strong>الوقت:</strong> ${fmt12(inv.created_at)}</div><div><strong>الخصم:</strong> <strong class="mono" style="color:#fbbf24;">${num(inv.discount || 0)} EGP</strong></div><div style="font-size:17px;color:#00e676;margin-top:4px;"><strong>الإجمالي: <span class="mono">${num(inv.total)} EGP</span></strong></div></div>${itemsHtml}`);
         }
-        function openAuditDetail(a) {
-            showModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="color:#c084fc;font-family:'Changa';">🛡️ تفاصيل الحركة</h3><button style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;" onclick="document.getElementById('det-modal').classList.add('hidden')">&times;</button></div><div style="font-size:14px;line-height:2;"><div><strong>العملية:</strong> <span style="color:#00e5ff;">${a.action}</span></div><div><strong>المستخدم:</strong> ${a.user_name}</div><div><strong>الوقت:</strong> ${fmt12(a.created_at)}</div><div style="margin-top:8px;background:#070e1d;padding:10px;border-radius:10px;">${a.details || '-'}</div></div>`);
+        async function remoteDelete(table, id) {
+            if (!confirm('هل أنت متأكد من حذف هذه الحركة ونقلها لسجل «المحذوف»؟')) return;
+            await sendRemoteAction('DELETE_ACTION', { table, id });
         }
-
-        function renderViews() {
-            if (!latestData) return;
-            const invs = (latestData.recentInvoices || []).filter(x => matchFilter(x.created_at, `${x.ref_no} ${x.customer} ${x.user_name} ${x.items_raw || ''} ${x.summary || ''}`));
-            window._fInvs = invs;
-            document.getElementById('d-invoices').innerHTML = invs.map((inv, i) => `
-                <div class="row-item" onclick="openInvoiceDetail(window._fInvs[${i}])">
-                    <div style="display:flex;justify-content:space-between;gap:8px;"><strong class="mono" style="color:#00e5ff;">${inv.ref_no || '#'+(i+1)}</strong><strong class="mono" style="color:#00e676;">${num(inv.total)} EGP</strong></div>
-                    <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-top:4px;flex-wrap:wrap;gap:4px;"><span>${inv.customer || 'نقدي'} • ${inv.user_name || ''}</span><span>${fmt12(inv.created_at)} • ${Number(inv.discount)>0 ? `خصم ${num(inv.discount)}` : 'تفاصيل ◀'}</span></div>
-                </div>`).join('') || '<div style="text-align:center;color:#64748b;padding:14px;">لا توجد فواتير مطابقة للبحث/التاريخ</div>';
-
-            const purs = (latestData.recentPurchases || []).filter(x => matchFilter(x.created_at, `${x.ref_no} ${x.party} ${x.user_name} ${x.notes || ''}`));
-            document.getElementById('d-purchases').innerHTML = purs.map(p => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong class="mono">${p.ref_no || '-'}</strong><strong class="mono" style="color:#fbbf24;">${num(p.total)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${p.party || '-'} • ${p.user_name || ''} • ${fmt12(p.created_at)}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد مشتريات</div>';
-
-            const exps = (latestData.recentExpenses || []).filter(x => matchFilter(x.created_at, `${x.category} ${x.description} ${x.user_name}`));
-            document.getElementById('d-expenses').innerHTML = exps.map(e => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>${e.category}</strong><strong class="mono" style="color:#ff3b5c;">-${num(e.amount)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${e.description || ''} • ${e.user_name || ''} • ${fmt12(e.created_at)}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد مصروفات</div>';
-
-            const shs = (latestData.shifts || []).filter(x => matchFilter(x.opened_at, `${x.id} ${x.user_name}`));
-            document.getElementById('d-shifts').innerHTML = shs.map(s => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>وردية #${s.id} (${s.user_name})</strong><span class="pill" style="${s.status==='open'?'':'background:rgba(148,163,184,0.18);color:#cbd5e1;border-color:#64748b;'}">${s.status==='open'?'مفتوحة':'مقفولة'}</span></div><div style="font-size:12px;color:#94a3b8;margin-top:4px;">الفتح: ${fmt12(s.opened_at)} • المتوقع: <strong class="mono">${num(s.expected_cash)}</strong> • الفرق: <strong class="mono">${s.diff_cash!=null?num(s.diff_cash):'-'}</strong></div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد ورديات</div>';
-
-            const trs = (latestData.treasuryTxs || []).filter(x => matchFilter(x.created_at, `${x.source} ${x.description} ${x.user_name}`));
-            document.getElementById('d-treasury').innerHTML = trs.map(t => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong style="color:${t.type==='in'?'#00e676':'#ff3b5c'};">${t.type==='in'?'📥 وارد':'📤 منصرف'} (${t.source})</strong><strong class="mono">${t.type==='in'?'+':'-'}${num(t.amount)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;">${t.description || ''} • الرصيد بعد: <strong class="mono">${num(t.balance_after)}</strong> • ${fmt12(t.created_at)}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد حركات خزنة</div>';
-
-            const q = (document.getElementById('f-q')?.value || '').toLowerCase().trim();
-            const stks = (latestData.inventory || []).filter(x => !q || String(x.name || '').toLowerCase().includes(q));
-            document.getElementById('d-stock').innerHTML = stks.map(p => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>${p.name}</strong><strong class="mono" style="color:${Number(p.stock)<=Number(p.min_stock)?'#ff3b5c':'#00e676'};">الرصيد: ${p.stock}</strong></div><div style="font-size:12px;color:#94a3b8;">التكلفة: <span class="mono">${num(p.cost_price)}</span> • البيع: <span class="mono">${num(p.sale_price)}</span></div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا توجد أصناف</div>';
-
-            const cuss = (latestData.customers || []).filter(x => !q || `${x.name} ${x.phone}`.toLowerCase().includes(q));
-            document.getElementById('d-customers').innerHTML = cuss.map(c => `<div class="row-item"><div style="display:flex;justify-content:space-between;"><strong>${c.name}</strong><strong class="mono" style="color:${Number(c.balance)>0?'#ff3b5c':'#00e676'};">${num(c.balance)} EGP</strong></div><div style="font-size:12px;color:#94a3b8;" class="mono">${c.phone || '-'}</div></div>`).join('') || '<div style="color:#64748b;font-size:13px;">لا يوجد عملاء</div>';
-
-            const auds = (latestData.recentAudit || []).filter(x => matchFilter(x.created_at, `${x.action} ${x.user_name} ${x.details}`));
-            window._fAuds = auds;
-            document.getElementById('d-audit').innerHTML = auds.map((a, i) => `<div class="row-item" onclick="openAuditDetail(window._fAuds[${i}])"><strong style="color:#c084fc;">${a.action}</strong> — <span>${a.user_name}</span><div style="color:#94a3b8;font-size:12px;margin-top:3px;">${a.details || ''} • ${fmt12(a.created_at)}</div></div>`).join('') || '<div style="color:#64748b;">لا توجد حركات</div>';
+        async function promptCashierAlert() {
+            const text = prompt('اكتب رسالة التنبيه الفورية التي ستظهر على شاشة الكاشير الآن:');
+            if (text && text.trim()) await sendRemoteAction('SEND_CASHIER_ALERT', { text: text.trim() });
+        }
+        async function toggleHappyHourRemote() {
+            const cur = SESSION.data?.happyHour || { enabled: false, start: '10:00', end: '14:00', discountPct: 15 };
+            const next = !cur.enabled;
+            await sendRemoteAction('TOGGLE_HAPPY_HOUR', { ...cur, enabled: next });
+        }
+        async function addTeamMember() {
+            const name = document.getElementById('tm-name').value.trim(), pin = document.getElementById('tm-pin').value.trim();
+            if (!name || !pin) return toast('⚠️ اكتب الاسم والرقم السري', '#fbbf24');
+            const team = [...(SESSION.data?.mobileTeam || []), { name, pin, perms: { sales: document.getElementById('tm-p-sales').checked, price: document.getElementById('tm-p-price').checked, exp: document.getElementById('tm-p-exp').checked, del: document.getElementById('tm-p-del').checked } }];
+            await sendRemoteAction('SAVE_MOBILE_TEAM', { members: team });
+            document.getElementById('tm-name').value = ''; document.getElementById('tm-pin').value = '';
+        }
+        async function removeTeamMember(idx) {
+            const team = (SESSION.data?.mobileTeam || []).filter((_, i) => i !== idx);
+            await sendRemoteAction('SAVE_MOBILE_TEAM', { members: team });
+        }
+        async function runRemoteReset() {
+            const confirmText = document.getElementById('rst-in').value.trim();
+            if (confirmText !== 'تصفير') return toast('⚠️ اكتب كلمة "تصفير" أولاً', '#fbbf24');
+            if (!confirm('⚠️ تحذير نهائي: سيتم مسح كل الداتا وتصفير السيستم بالكامل! متأكد؟')) return;
+            await sendRemoteAction('SYSTEM_RESET', { confirmText });
+            document.getElementById('rst-in').value = '';
         }
 
-        async function connectLive(showErrors) {
-            const code = document.getElementById('lv-code').value.trim().toUpperCase();
-            const pin = document.getElementById('lv-pin').value.trim();
-            if (!code) { if (showErrors) alert('أدخل كود الجهاز'); return; }
+        async function pushScan(code) {
+            const bc = String(code || document.getElementById('scan-bc').value || '').trim();
+            if (!bc) return;
+            document.getElementById('scan-bc').value = '';
+            if (navigator.vibrate) navigator.vibrate(70);
+            await sendRemoteAction('PUSH_BARCODE', { barcode: bc });
+        }
+        async function startLiveScanner() {
             try {
-                const docId = code.replace(/[^A-Za-z0-9_-]/g, '');
-                const url = `https://firestore.googleapis.com/v1/projects/${PROJ}/databases/(default)/documents/fox_live/${encodeURIComponent(docId)}`;
-                const r = await fetch(url, { cache: 'no-store' });
-                if (!r.ok) { if (showErrors) alert('لم يتم العثور على هذا الكود — افتح السيستم على جهاز المحل وتأكد من تفعيل باقة VIP واتصاله بالإنترنت!'); return; }
-                const doc = await r.json();
-                latestData = JSON.parse(doc.fields?.payloadJson?.stringValue || '{}');
-
-                if (latestData.locked === true || Number(latestData.tierLevel) < 3) {
-                    document.getElementById('login-card').classList.add('hidden'); document.getElementById('dash').classList.add('hidden');
-                    document.getElementById('vip-lock-card').classList.remove('hidden');
-                    document.getElementById('vip-lock-msg').textContent = latestData.message || `كود الجهاز (${code}) على باقة ${latestData.tierName || 'BASIC'} — ميزة المتابعة اللايف متاحة لباقة VIP فقط!`;
-                    document.getElementById('vip-wa-btn').href = `https://wa.me/201558565832?text=${encodeURIComponent('السلام عليكم م/ السيد علام، أرغب في الترقية لباقة VIP — كود جهازي: ' + code)}`;
-                    return;
+                const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                const v = document.getElementById('cam-v'); v.style.display = 'block'; v.srcObject = st;
+                if ('BarcodeDetector' in window) {
+                    const det = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'qr_code'] });
+                    document.getElementById('cam-msg').textContent = '🟢 الكاميرا جاهزة — وجّهها على أي باركود!';
+                    let last = '', at = 0;
+                    setInterval(async () => { try { const r = await det.detect(v); if (r[0]?.rawValue && (r[0].rawValue !== last || Date.now() - at > 2000)) { last = r[0].rawValue; at = Date.now(); pushScan(last); } } catch {} }, 450);
+                } else {
+                    document.getElementById('cam-msg').textContent = '⚠️ المتصفح لا يدعم BarcodeDetector — استخدم Chrome الحديث أو اكتب الباركود تحت';
                 }
-                if ((doc.fields?.pin?.stringValue || '1234') !== pin) { if (showErrors) alert('الرقم السري PIN غير صحيح!'); return; }
-                localStorage.setItem('fox_live_creds', JSON.stringify({ code, pin }));
-                document.getElementById('login-card').classList.add('hidden'); document.getElementById('vip-lock-card').classList.add('hidden'); document.getElementById('dash').classList.remove('hidden');
+            } catch (e) { document.getElementById('cam-msg').textContent = '❌ تعذر فتح الكاميرا: ' + e.message; }
+        }
 
-                const sales = Number(latestData.todaySales) || 0, exp = Number(latestData.todayExpenses) || 0;
-                const mS = Number(latestData.monthSales) || 0, mE = Number(latestData.monthExpenses) || 0;
-                const yS = Number(latestData.yearSales) || 0, yE = Number(latestData.yearExpenses) || 0;
-                document.getElementById('d-shop').textContent = latestData.shopName || latestData.productName || 'FOX Systems';
-                document.getElementById('d-time').textContent = 'آخر تحديث: ' + new Date(doc.fields?.updatedAt?.stringValue || Date.now()).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-                document.getElementById('d-sales').textContent = `${num(sales)} EGP`;
-                document.getElementById('d-treas').textContent = `${num(latestData.treasuryBalance)} EGP`;
-                document.getElementById('d-exp').textContent = `${num(exp)} EGP`;
-                document.getElementById('d-net').textContent = `${num(sales - exp)} EGP`;
-                document.getElementById('d-summary-rep').innerHTML = `
-                    <div>📅 <strong>الشهر الحالي:</strong> مبيعات <span class="mono" style="color:#00e676;">${num(mS)}</span> • مصروفات <span class="mono" style="color:#ff3b5c;">${num(mE)}</span> • صافي <span class="mono" style="color:#fbbf24;">${num(mS - mE)} EGP</span></div>
-                    <div>📆 <strong>السنة الحالية:</strong> مبيعات <span class="mono" style="color:#00e676;">${num(yS)}</span> • مصروفات <span class="mono" style="color:#ff3b5c;">${num(yE)}</span> • صافي <span class="mono" style="color:#00e5ff;">${num(yS - yE)} EGP</span></div>
-                    <div id="d-growth-chart" style="margin-top:12px;"></div>`;
-                renderGrowthChart(latestData.recentInvoices || [], sales);
-                renderViews();
-                if (!refreshTimer) refreshTimer = setInterval(() => connectLive(false), 5000);
-            } catch (e) { if (showErrors) alert('تعذر الاتصال: ' + e.message); }
+        function switchTab(t) {
+            ['home', 'inv', 'ops', 'scan', 'admin'].forEach(k => document.getElementById(`pane-${k}`)?.classList.toggle('hidden', k !== t));
+            document.querySelectorAll('.bn-item').forEach(b => b.classList.toggle('active', b.dataset.t === t));
         }
-        function renderGrowthChart(invs, todaySales) {
-            const box = document.getElementById('d-growth-chart'); if (!box) return;
-            const days = [];
-            for (let i = 6; i >= 0; i--) {
-                const dt = new Date(Date.now() - i * 86400000);
-                const iso = dt.toISOString().slice(0, 10);
-                days.push({ iso, lbl: iso.slice(5), sum: 0 });
-            }
-            for (const inv of invs) {
-                const d = String(inv.created_at || '').slice(0, 10);
-                const slot = days.find(x => x.iso === d);
-                if (slot) slot.sum += Number(inv.total) || 0;
-            }
-            if (todaySales > days[6].sum) days[6].sum = todaySales;
-            const yest = days[5].sum;
-            const diffPct = yest > 0 ? Math.round(((days[6].sum - yest) / yest) * 100) : (days[6].sum > 0 ? 100 : 0);
-            const badgeColor = diffPct >= 0 ? '#00e676' : '#ff3b5c';
-            const badgeIcon = diffPct >= 0 ? '📈' : '📉';
-            const maxVal = Math.max(100, ...days.map(x => x.sum));
-            box.innerHTML = `
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-                    <strong style="color:#00e5ff;font-size:13px;">📊 مبيعات آخر 7 أيام</strong>
-                    <span class="pill" style="color:${badgeColor};border-color:${badgeColor};background:rgba(0,0,0,0.35);">${badgeIcon} مقارنة بإمبارح: ${diffPct >= 0 ? '+' : ''}${diffPct}%</span>
-                </div>
-                <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:96px;background:rgba(5,10,24,0.65);border:1px solid rgba(0,229,255,0.18);border-radius:12px;padding:10px 8px 6px;">
-                    ${days.map((d, idx) => {
-                        const h = Math.max(8, Math.round((d.sum / maxVal) * 62));
-                        const isToday = idx === 6;
-                        return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;" title="${d.iso}: ${num(d.sum)} EGP">
-                            <div style="width:100%;max-width:28px;height:${h}px;border-radius:6px 6px 2px 2px;background:${isToday ? 'linear-gradient(180deg,#00f2ff,#0284c7)' : 'linear-gradient(180deg,#7b2ff7,#3b1d7a)'};box-shadow:${isToday ? '0 0 12px rgba(0,242,255,0.5)' : 'none'};"></div>
-                            <span style="font-size:10px;color:${isToday ? '#00f2ff' : '#94a3b8'};font-family:'Orbitron',monospace;">${d.lbl}</span>
-                        </div>`;
-                    }).join('')}
-                </div>`;
-        }
-        let deferredPwaPrompt = null;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault(); deferredPwaPrompt = e;
-            const b = document.getElementById('pwa-install-btn');
-            if (b) { b.classList.remove('hidden'); b.onclick = async () => { deferredPwaPrompt.prompt(); await deferredPwaPrompt.userChoice; b.classList.add('hidden'); }; }
-        });
-        if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-        function disconnectLive() { clearInterval(refreshTimer); refreshTimer = null; localStorage.removeItem('fox_live_creds'); document.getElementById('dash').classList.add('hidden'); document.getElementById('vip-lock-card').classList.add('hidden'); document.getElementById('login-card').classList.remove('hidden'); }
-        if (saved?.code) connectLive(false);
+        function logout() { clearInterval(pollTimer); localStorage.removeItem('fox_live_v2_auth'); location.reload(); }
+
+        try {
+            const saved = JSON.parse(localStorage.getItem('fox_live_v2_auth') || 'null');
+            if (saved?.code && saved?.pin) { document.getElementById('lv-code').value = saved.code; document.getElementById('lv-pin').value = saved.pin; doLogin(true); }
+        } catch {}
     </script>
 </body>
 </html>
