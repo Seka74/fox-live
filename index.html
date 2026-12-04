@@ -255,13 +255,23 @@
                 </div>
 
                 <div class="card" id="box-customer">
-                    <h3>👤 إضافة عميل / مريض جديد</h3>
+                    <h3>👤 إضافة عميل / مريض / عضو جديد</h3>
                     <div class="grid-2">
                         <input id="cu-name" class="inp" placeholder="الاسم الكامل *">
                         <input id="cu-phone" class="inp mono" placeholder="رقم الموبايل">
                     </div>
                     <input id="cu-addr" class="inp" placeholder="العنوان / ملاحظات">
                     <button class="btn btn-acc" onclick="submitAddCustomer()">➕ حفظ العميل على السيستم</button>
+                </div>
+
+                <div class="card" id="box-supplier">
+                    <h3>🚚 إضافة مورد جديد</h3>
+                    <div class="grid-2">
+                        <input id="su-name" class="inp" placeholder="اسم المورد / الشركة *">
+                        <input id="su-phone" class="inp mono" placeholder="رقم الموبايل">
+                    </div>
+                    <input id="su-addr" class="inp" placeholder="العنوان / تفاصيل التوريد">
+                    <button class="btn btn-acc" onclick="submitAddSupplier()">➕ حفظ المورد على السيستم</button>
                 </div>
 
                 <div class="card" id="box-add-exp">
@@ -706,6 +716,15 @@
                 document.getElementById('cu-name').value = ''; document.getElementById('cu-phone').value = ''; document.getElementById('cu-addr').value = '';
             }
         }
+        async function submitAddSupplier() {
+            const name = document.getElementById('su-name').value.trim();
+            const phone = document.getElementById('su-phone').value.trim();
+            const address = document.getElementById('su-addr').value.trim();
+            if (!name) return toast('⚠️ اكتب اسم المورد', '#fbbf24');
+            if (await sendRemoteAction('ADD_SUPPLIER', { name, phone, address })) {
+                document.getElementById('su-name').value = ''; document.getElementById('su-phone').value = ''; document.getElementById('su-addr').value = '';
+            }
+        }
         async function submitExpense() {
             const category = document.getElementById('exp-cat').value.trim() || 'نثريات';
             const amount = Number(document.getElementById('exp-amt').value || 0);
@@ -716,46 +735,74 @@
             }
         }
 
-        /* ===== CORE 2-WAY ENGINE (AUTO LAN / CLOUD) ===== */
+        /* ===== CORE 2-WAY ENGINE (AUTO LAN / FIFO CLOUD QUEUE — ZERO DROPPED COMMANDS!) ===== */
+        let _sendChain = Promise.resolve();
         async function sendRemoteAction(type, payload) {
-            toast('⏳ جاري تنفيذ الأمر على جهاز المحل...', '#fbbf24');
-            if (SESSION.mode === 'LAN' && SESSION.lanUrl) {
-                try {
-                    const r = await fetch(`${SESSION.lanUrl}/api/pro/remote/exec`, {
-                        method: 'POST', headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ type, payload, actor: SESSION.actor, pin: SESSION.adminPin }),
-                    });
-                    const j = await r.json();
-                    if (r.ok && j.ok) { toast('✅ (LAN فوري) ' + j.msg, '#00f59b'); setTimeout(refreshData, 450); return true; }
-                    if (r.status === 400 || r.status === 403) { toast('❌ ' + (j.error || j.msg || 'فشل التنفيذ'), '#ff4d6d'); return false; }
-                } catch { SESSION.mode = 'CLOUD'; updateConnBadge(); }
-            }
-            const pCode = SESSION.activeSys.productCode;
-            const cmdDocId = `${SESSION.code}__${pCode}__cmd`;
-            const cmdId = String(Date.now());
-            const body = {
-                fields: {
-                    status: { stringValue: 'pending' },
-                    cmdId: { stringValue: cmdId },
-                    pin: { stringValue: SESSION.adminPin },
-                    cmdJson: { stringValue: JSON.stringify({ type, payload, actor: SESSION.actor }) },
-                    createdAt: { stringValue: new Date().toISOString() },
-                },
-            };
-            const r = await fetch(`${FB_BASE}/${encodeURIComponent(cmdDocId)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-            if (!r.ok) { toast('❌ تعذر إرسال الأمر للسحابة', '#ff4d6d'); return false; }
-            for (let i = 0; i < 10; i++) {
-                await new Promise(res => setTimeout(res, 1000));
-                const ack = await fetchDoc(cmdDocId);
-                if (ack?.fields?.cmdId?.stringValue === cmdId && ack.fields.status?.stringValue === 'done') {
-                    const ok = ack.fields.ok?.booleanValue;
-                    toast((ok ? '✅ (سحابي) ' : '❌ ') + (ack.fields.msg?.stringValue || 'تم التنفيذ'), ok ? '#00f59b' : '#ff4d6d');
-                    setTimeout(refreshData, 500);
-                    return ok;
+            const runTask = async () => {
+                toast('⏳ جاري تنفيذ الأمر على جهاز المحل...', '#fbbf24');
+                if (SESSION.mode === 'LAN' && SESSION.lanUrl) {
+                    try {
+                        const r = await fetch(`${SESSION.lanUrl}/api/pro/remote/exec`, {
+                            method: 'POST', headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ type, payload, actor: SESSION.actor, pin: SESSION.adminPin }),
+                        });
+                        const j = await r.json();
+                        if (r.ok && j.ok) { toast('✅ (LAN فوري) ' + j.msg, '#00f59b'); setTimeout(refreshData, 400); return true; }
+                        if (r.status === 400 || r.status === 403) { toast('❌ ' + (j.error || j.msg || 'فشل التنفيذ'), '#ff4d6d'); return false; }
+                    } catch { SESSION.mode = 'CLOUD'; updateConnBadge(); }
                 }
-            }
-            toast('📡 تم إرسال الأمر — سيُنفذ تلقائياً فور اتصال جهاز المحل بالإنترنت!', '#00f2ff');
-            return true;
+                const pCode = SESSION.activeSys.productCode;
+                const cmdDocId = `${SESSION.code}__${pCode}__cmd`;
+                const cmdId = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+
+                // Read existing queue so rapid taps NEVER overwrite pending commands!
+                let curQueue = [], curResults = {};
+                try {
+                    const existing = await fetchDoc(cmdDocId);
+                    if (existing?.fields?.queueJson?.stringValue) curQueue = JSON.parse(existing.fields.queueJson.stringValue) || [];
+                    if (existing?.fields?.resultsJson?.stringValue) curResults = JSON.parse(existing.fields.resultsJson.stringValue) || {};
+                } catch {}
+                if (!Array.isArray(curQueue)) curQueue = [];
+                curQueue.push({ cmdId, type, payload, actor: SESSION.actor, pin: SESSION.adminPin, at: new Date().toISOString() });
+
+                const body = {
+                    fields: {
+                        status: { stringValue: 'pending' },
+                        cmdId: { stringValue: cmdId },
+                        pin: { stringValue: SESSION.adminPin },
+                        cmdJson: { stringValue: JSON.stringify({ type, payload, actor: SESSION.actor }) },
+                        queueJson: { stringValue: JSON.stringify(curQueue) },
+                        resultsJson: { stringValue: JSON.stringify(curResults) },
+                        createdAt: { stringValue: new Date().toISOString() },
+                    },
+                };
+                const r = await fetch(`${FB_BASE}/${encodeURIComponent(cmdDocId)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+                if (!r.ok) { toast('❌ تعذر إرسال الأمر للسحابة', '#ff4d6d'); return false; }
+
+                for (let i = 0; i < 20; i++) {
+                    await new Promise(res => setTimeout(res, 650));
+                    const ack = await fetchDoc(cmdDocId);
+                    let resMap = {};
+                    try { resMap = JSON.parse(ack?.fields?.resultsJson?.stringValue || '{}'); } catch {}
+                    if (resMap[cmdId]) {
+                        const ok = Boolean(resMap[cmdId].ok);
+                        toast((ok ? '✅ (سحابي فوري) ' : '❌ ') + (resMap[cmdId].msg || 'تم التنفيذ'), ok ? '#00f59b' : '#ff4d6d');
+                        setTimeout(refreshData, 400);
+                        return ok;
+                    }
+                    if (ack?.fields?.cmdId?.stringValue === cmdId && ack.fields.status?.stringValue === 'done') {
+                        const ok = ack.fields.ok?.booleanValue;
+                        toast((ok ? '✅ (سحابي) ' : '❌ ') + (ack.fields.msg?.stringValue || 'تم التنفيذ'), ok ? '#00f59b' : '#ff4d6d');
+                        setTimeout(refreshData, 400);
+                        return ok;
+                    }
+                }
+                toast('📡 تم حفظ الأمر في الطابور — سيُنفذ فور فتح السيستم المحدث على كمبيوتر المحل!', '#00f2ff');
+                return true;
+            };
+            const p = _sendChain.then(runTask, runTask);
+            _sendChain = p.catch(() => {});
+            return p;
         }
 
         async function remoteDelete(table, id) {
