@@ -3,84 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>📱 FOX Pro HTTPS Scanner — باركود + QR + قراءة الأرقام</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+    <title>FOX Pro HTTPS Scanner — سكانر الباركود والأرقام</title>
+    <link rel="icon" type="image/jpeg" href="https://seka74.github.io/fox-systems/assets/fox-logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
     <style>
+        :root {
+            --bg: #040814; --surface: #0b1428; --cyan: #00f2ff; --orange: #ff7a18;
+            --green: #00f59b; --gold: #ffd166; --red: #ff3b5c; --muted: #94a3b8;
+            --display: 'Changa', 'Cairo', sans-serif; --mono: 'Orbitron', Consolas, monospace;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            min-height: 100vh; background: radial-gradient(circle at top, #0c1f3f, #040914 70%);
-            color: #f1f5f9; font-family: 'Cairo', system-ui, sans-serif; padding: 12px;
+            min-height: 100vh;
+            background: radial-gradient(circle at 80% 5%, rgba(0, 242, 255, 0.16), transparent 40%),
+                        radial-gradient(circle at 15% 20%, rgba(255, 122, 24, 0.12), transparent 45%),
+                        var(--bg);
+            color: #f8fafc; font-family: 'Cairo', system-ui, sans-serif; padding: 14px;
             display: flex; flex-direction: column; align-items: center;
         }
         .card {
-            width: 100%; max-width: 470px; background: #0a1428;
-            border: 1.5px solid rgba(0, 229, 255, 0.5); border-radius: 22px;
-            padding: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(0, 229, 255, 0.18);
+            width: 100%; max-width: 470px;
+            background: linear-gradient(180deg, rgba(14, 26, 51, 0.96) 0%, rgba(8, 15, 32, 0.98) 100%);
+            border: 1.5px solid rgba(0, 242, 255, 0.45); border-radius: 26px;
+            padding: 18px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 36px rgba(0, 242, 255, 0.16);
         }
-        .hdr { text-align: center; margin-bottom: 10px; }
-        .hdr h1 { font-size: 19px; color: #00e5ff; margin: 4px 0 2px; }
+        .brand-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .brand-left { display: flex; align-items: center; gap: 10px; }
+        .brand-left img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--cyan); box-shadow: 0 0 18px rgba(0, 242, 255, 0.4); object-fit: cover; }
+        .brand-title { font-family: var(--display); font-size: 18px; line-height: 1.2; }
+        .brand-title .o { color: var(--orange); } .brand-title .c { color: var(--cyan); }
+        .brand-sub { font-size: 11px; color: var(--muted); }
         .badge {
-            display: inline-block; padding: 3px 12px; border-radius: 99px; font-size: 11px; font-weight: 800;
-            background: rgba(0, 230, 118, 0.16); border: 1px solid rgba(0, 230, 118, 0.45); color: #00e676;
+            padding: 4px 10px; border-radius: 99px; font-size: 10.5px; font-weight: 900;
+            background: rgba(0, 245, 155, 0.14); border: 1px solid rgba(0, 245, 155, 0.45); color: var(--green);
+            white-space: nowrap;
         }
-        .meta { display: grid; grid-template-columns: 1.4fr 0.7fr; gap: 8px; margin-bottom: 8px; }
+        .meta { display: grid; grid-template-columns: 1.4fr 0.7fr; gap: 8px; margin-bottom: 10px; }
         .inp {
-            width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(0, 229, 255, 0.35);
-            background: #060d1c; color: #fff; font-size: 15px; font-family: Consolas, monospace;
-            text-align: center; direction: ltr;
+            width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(0, 242, 255, 0.28);
+            background: #060d1d; color: #fff; font-size: 14px; font-family: var(--mono);
+            text-align: center; direction: ltr; transition: border-color 0.15s;
         }
+        .inp:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 242, 255, 0.14); }
         .status {
-            text-align: center; padding: 8px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 800;
-            background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.32); margin-bottom: 10px;
+            text-align: center; padding: 9px 12px; border-radius: 13px; font-size: 12.5px; font-weight: 800;
+            background: rgba(0, 242, 255, 0.08); border: 1px solid rgba(0, 242, 255, 0.3); margin-bottom: 11px;
+            color: #bae6fd; transition: all 0.15s;
         }
         .cam-wrap {
-            position: relative; width: 100%; height: 260px; border-radius: 16px; overflow: hidden;
-            background: #000; border: 2px solid rgba(0, 229, 255, 0.5); margin-bottom: 10px;
+            position: relative; width: 100%; height: 265px; border-radius: 18px; overflow: hidden;
+            background: #02060f; border: 2px solid rgba(0, 242, 255, 0.45); margin-bottom: 12px;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
         }
         video { width: 100%; height: 100%; object-fit: cover; display: block; }
         .reticle {
-            position: absolute; inset: 16% 8%; border: 2px solid rgba(0, 230, 118, 0.85);
-            border-radius: 12px; pointer-events: none; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+            position: absolute; inset: 17% 7%; border: 2px solid rgba(0, 245, 155, 0.9);
+            border-radius: 14px; pointer-events: none; box-shadow: 0 0 0 9999px rgba(4, 8, 20, 0.45);
+            transition: border-color 0.1s, box-shadow 0.1s;
         }
         .laser {
-            position: absolute; left: 6%; right: 6%; top: 50%; height: 2px;
-            background: #ff3b5c; box-shadow: 0 0 12px #ff3b5c;
-            animation: scan 1.6s ease-in-out infinite alternate;
+            position: absolute; left: 5%; right: 5%; top: 50%; height: 2.5px;
+            background: linear-gradient(90deg, transparent, var(--red), #ff8fa3, var(--red), transparent);
+            box-shadow: 0 0 14px var(--red);
+            animation: scan 1.45s ease-in-out infinite alternate;
         }
-        @keyframes scan { from { top: 22%; } to { top: 78%; } }
-        .cam-tools { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+        @keyframes scan { from { top: 20%; } to { top: 80%; } }
+        .cam-tools { display: flex; gap: 7px; margin-bottom: 10px; flex-wrap: wrap; }
         .btn {
-            padding: 11px 12px; border-radius: 12px; border: none; font-family: inherit;
-            font-weight: 900; font-size: 13.5px; cursor: pointer;
+            padding: 11px 12px; border-radius: 13px; border: none; font-family: inherit;
+            font-weight: 900; font-size: 13.5px; cursor: pointer; transition: transform 0.12s, filter 0.12s;
         }
-        .btn-cam { width: 100%; background: linear-gradient(135deg, #00e5ff, #0284c7); color: #02131f; margin-bottom: 8px; font-size: 14.5px; }
-        .btn-stop { width: 100%; background: rgba(255, 59, 92, 0.2); border: 1px solid #ff3b5c; color: #ff8fa3; margin-bottom: 8px; font-size: 14.5px; }
-        .btn-tool { flex: 1; min-width: 90px; background: #10203e; border: 1px solid rgba(0, 229, 255, 0.35); color: #e0f2fe; font-size: 12.5px; padding: 9px 8px; }
-        .btn-tool.on { background: rgba(251, 191, 36, 0.22); border-color: #fbbf24; color: #fde68a; }
-        .btn-ocr { flex: 1.4; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1c1002; font-size: 12.5px; padding: 9px 10px; }
-        .btn-send { background: linear-gradient(135deg, #00e676, #059669); color: #032112; padding: 0 16px; }
-        .hist { margin-top: 10px; display: grid; gap: 6px; max-height: 165px; overflow-y: auto; }
+        .btn:active { transform: scale(0.98); }
+        .btn-cam { width: 100%; background: linear-gradient(135deg, var(--cyan), #0284c7); color: #02131f; margin-bottom: 9px; font-size: 15px; box-shadow: 0 8px 24px rgba(0, 242, 255, 0.25); }
+        .btn-stop { width: 100%; background: linear-gradient(135deg, rgba(255,59,92,0.24), rgba(190,18,60,0.28)); border: 1.5px solid var(--red); color: #fda4af; margin-bottom: 9px; font-size: 15px; }
+        .btn-tool { flex: 1; min-width: 86px; background: #0f1d38; border: 1px solid rgba(0, 242, 255, 0.28); color: #e0f2fe; font-size: 12.5px; padding: 9px 8px; }
+        .btn-tool.on { background: rgba(255, 209, 102, 0.2); border-color: var(--gold); color: var(--gold); }
+        .btn-ocr { flex: 1.45; background: linear-gradient(135deg, var(--orange), #ea580c); color: #fff; font-size: 12.5px; padding: 9px 10px; }
+        .btn-send { background: linear-gradient(135deg, var(--green), #059669); color: #032112; padding: 0 18px; }
+        .hist { margin-top: 11px; display: grid; gap: 6px; max-height: 165px; overflow-y: auto; }
         .h-row {
-            display: flex; justify-content: space-between; align-items: center; padding: 8px 12px;
-            background: #060d1c; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; font-size: 13px;
+            display: flex; justify-content: space-between; align-items: center; padding: 9px 12px;
+            background: #060d1d; border: 1px solid rgba(0, 242, 255, 0.16); border-radius: 11px; font-size: 12.5px;
         }
     </style>
 </head>
 <body>
     <div class="card">
-        <div class="hdr">
-            <span class="badge">🔒 HTTPS HD Pro — كل أنواع الباركود 1D/2D + قراءة الأرقام</span>
-            <h1>📱 FOX Pro Barcode & Number Scanner</h1>
-            <div style="font-size:11.5px;color:#94a3b8;">EAN-13 • EAN-8 • UPC • Code128 • Code39 • ITF • QR • أرقام IMEI</div>
+        <div class="brand-row">
+            <div class="brand-left">
+                <img src="https://seka74.github.io/fox-systems/assets/fox-logo.jpg" alt="FOX Systems" onerror="this.style.display='none'">
+                <div>
+                    <div class="brand-title"><span class="o">FOX</span> <span class="c">Pro Scanner</span></div>
+                    <div class="brand-sub">باركود 1D/2D + QR + قراءة أرقام OCR</div>
+                </div>
+            </div>
+            <span class="badge">🔒 HTTPS LIVE</span>
         </div>
 
         <div class="meta">
-            <input id="in-code" class="inp" placeholder="FOX-XXXX-XXXX" style="font-size:13px;">
-            <input id="in-pin" class="inp" placeholder="PIN (1234)" style="font-size:13px;">
+            <input id="in-code" class="inp" placeholder="FOX-XXXX-XXXX" style="font-size:12.5px;">
+            <input id="in-pin" class="inp" placeholder="PIN (1234)" style="font-size:12.5px;">
         </div>
 
-        <div id="status" class="status">اضغط «تشغيل الكاميرا» ووجّه الخط الأحمر على الباركود أو الأرقام</div>
+        <div id="status" class="status">اضغط «تشغيل الكاميرا» ووجّه الليزر على الباركود</div>
 
         <div class="cam-wrap">
             <video id="vid" autoplay playsinline muted></video>
@@ -92,11 +121,11 @@
         <div class="cam-tools">
             <button id="btn-torch" class="btn btn-tool" onclick="toggleTorch()">🔦 فلاش</button>
             <button id="btn-zoom" class="btn btn-tool" onclick="cycleZoom()">🔍 زووم 1x</button>
-            <button id="btn-ocr" class="btn btn-ocr" onclick="captureDigitsOCR()">🔢 اقرأ الأرقام بالصورة (OCR)</button>
+            <button id="btn-ocr" class="btn btn-ocr" onclick="captureDigitsOCR()">🔢 قراءة أرقام OCR</button>
         </div>
 
         <div style="display:flex;gap:8px;margin-top:4px;">
-            <input id="manual-bc" class="inp" placeholder="أو اكتب الرقم / الباركود يدوياً..." style="flex:1;" onkeydown="if(event.key==='Enter')sendManual()">
+            <input id="manual-bc" class="inp" placeholder="أو اكتب الباركود يدوياً..." style="flex:1;font-family:'Cairo',monospace;" onkeydown="if(event.key==='Enter')sendManual()">
             <button class="btn btn-send" onclick="sendManual()">إرسال ⚡</button>
         </div>
 
@@ -122,59 +151,71 @@
         let nativeDet = null, zxingReader = null;
         let lastCode = '', lastAt = 0;
         const historyList = [];
-        let sharedAudioCtx = null;
+        let sharedAudioCtx = null, compressor = null;
 
         function unlockAudio() {
             try {
                 const AC = window.AudioContext || window.webkitAudioContext;
                 if (!AC) return;
-                if (!sharedAudioCtx) sharedAudioCtx = new AC();
+                if (!sharedAudioCtx) {
+                    sharedAudioCtx = new AC();
+                    compressor = sharedAudioCtx.createDynamicsCompressor();
+                    compressor.connect(sharedAudioCtx.destination);
+                }
                 if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
             } catch {}
         }
+        document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+        document.addEventListener('click', unlockAudio, { once: true, passive: true });
 
-        function playBeep() {
+        // Loud, zero-latency Supermarket Laser Scanner Beep (fired synchronously at the EXACT millisecond of detection!)
+        function playExactBeep() {
             try {
                 unlockAudio();
                 if (sharedAudioCtx) {
-                    const now = sharedAudioCtx.currentTime;
-                    const o = sharedAudioCtx.createOscillator();
-                    const g = sharedAudioCtx.createGain();
-                    o.type = 'triangle';
-                    o.frequency.setValueAtTime(2250, now);
-                    o.frequency.setValueAtTime(2650, now + 0.045);
-                    g.gain.setValueAtTime(0.001, now);
-                    g.gain.linearRampToValueAtTime(0.28, now + 0.01);
-                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-                    o.connect(g); g.connect(sharedAudioCtx.destination);
-                    o.start(now); o.stop(now + 0.12);
+                    const t0 = sharedAudioCtx.currentTime;
+                    const osc = sharedAudioCtx.createOscillator();
+                    const gain = sharedAudioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(2480, t0);
+                    gain.gain.setValueAtTime(0.001, t0);
+                    gain.gain.linearRampToValueAtTime(0.85, t0 + 0.004);
+                    gain.gain.setValueAtTime(0.85, t0 + 0.075);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.105);
+                    osc.connect(gain);
+                    gain.connect(compressor || sharedAudioCtx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.11);
                 }
             } catch {}
-            if (navigator.vibrate) navigator.vibrate(55);
+            if (navigator.vibrate) navigator.vibrate(50);
             const ret = document.querySelector('.reticle');
             if (ret) {
-                ret.style.borderColor = '#00e5ff';
-                ret.style.boxShadow = '0 0 28px rgba(0,229,255,0.85), 0 0 0 9999px rgba(0,0,0,0.35)';
+                ret.style.borderColor = '#00f2ff';
+                ret.style.boxShadow = '0 0 32px rgba(0,242,255,0.95), 0 0 0 9999px rgba(4,8,20,0.45)';
                 setTimeout(() => {
-                    ret.style.borderColor = 'rgba(0, 230, 118, 0.85)';
-                    ret.style.boxShadow = '0 0 0 9999px rgba(0, 0, 0, 0.35)';
-                }, 220);
+                    ret.style.borderColor = 'rgba(0, 245, 155, 0.9)';
+                    ret.style.boxShadow = '0 0 0 9999px rgba(4, 8, 20, 0.45)';
+                }, 180);
             }
         }
 
         function setStatus(msg, ok = true) {
             const el = document.getElementById('status');
             el.textContent = msg;
-            el.style.color = ok ? '#00e676' : '#ff8fa3';
-            el.style.borderColor = ok ? 'rgba(0,230,118,0.45)' : 'rgba(255,59,92,0.45)';
+            el.style.color = ok ? '#00f59b' : '#fda4af';
+            el.style.borderColor = ok ? 'rgba(0,245,155,0.45)' : 'rgba(255,59,92,0.5)';
         }
 
         async function pushBarcode(rawCode, fmt = '') {
             const barcode = String(rawCode || '').trim();
             if (!barcode) return;
             const now = Date.now();
-            if (barcode === lastCode && (now - lastAt) < 1500) return;
+            if (barcode === lastCode && (now - lastAt) < 1400) return;
             lastCode = barcode; lastAt = now;
+
+            // Fire sound & visual flash SYNCHRONOUSLY at the exact moment of read — zero delay!
+            playExactBeep();
 
             const cleanKey = (document.getElementById('in-code').value || '').trim().toUpperCase().replace(/[^A-Za-z0-9_-]/g, '');
             const pin = (document.getElementById('in-pin').value || '1234').trim();
@@ -182,9 +223,8 @@
             localStorage.setItem('fox_scan_code', cleanKey);
             localStorage.setItem('fox_scan_pin', pin);
 
-            playBeep();
             document.getElementById('manual-bc').value = barcode;
-            setStatus(`✅ تم الالتقاط (${barcode}) — جاري الإرسال للكاشير...`);
+            setStatus(`⚡ تم القراءة: ${barcode}`);
 
             const scanId = 'SC-' + now + '-' + Math.floor(Math.random() * 999);
             const docId = `${cleanKey}__${productCode}__scan`;
@@ -200,10 +240,10 @@
             try {
                 const r = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
                 if (!r.ok) throw new Error('HTTP ' + r.status);
-                setStatus(`✅ نزل على الكاشير فوراً: ${barcode} ${fmt ? '(' + fmt + ')' : ''}`);
+                setStatus(`✅ نزل على الكاشير فوراً: ${barcode}`);
                 historyList.unshift({ barcode, fmt, time: new Date().toLocaleTimeString('ar-EG') });
                 document.getElementById('hist').innerHTML = historyList.slice(0, 14).map(h =>
-                    `<div class="h-row"><strong style="font-family:Consolas,monospace;color:#00e5ff;direction:ltr;">${h.barcode}</strong><span style="color:#94a3b8;font-size:11px;">${h.fmt || 'OK'} • ${h.time}</span></div>`
+                    `<div class="h-row"><strong style="font-family:var(--mono);color:#00f2ff;direction:ltr;">${h.barcode}</strong><span style="color:#94a3b8;font-size:11px;">${h.fmt || 'HD'} • ${h.time}</span></div>`
                 ).join('');
             } catch (e) {
                 setStatus('❌ تعذر الإرسال — تأكد من الإنترنت: ' + e.message, false);
@@ -221,19 +261,15 @@
             if ('BarcodeDetector' in window) {
                 try {
                     const supported = await BarcodeDetector.getSupportedFormats();
-                    if (supported && supported.length) {
-                        nativeDet = new BarcodeDetector({ formats: supported });
-                    }
+                    if (supported && supported.length) nativeDet = new BarcodeDetector({ formats: supported });
                 } catch {}
             }
-            if (window.ZXing) {
+            if (!nativeDet && window.ZXing) {
                 try {
                     const hints = new Map();
                     const F = ZXing.BarcodeFormat;
                     hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [
-                        F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.UPC_EAN_EXTENSION,
-                        F.CODE_128, F.CODE_39, F.CODE_93, F.CODABAR, F.ITF,
-                        F.QR_CODE, F.DATA_MATRIX, F.PDF_417, F.AZTEC, F.RSS_14
+                        F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.CODE_93, F.CODABAR, F.ITF, F.QR_CODE, F.DATA_MATRIX, F.PDF_417
                     ]);
                     hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
                     zxingReader = new ZXing.MultiFormatReader();
@@ -247,15 +283,11 @@
             if (!running || tickBusy || !vid.videoWidth) return;
             tickBusy = true;
             try {
-                // 1. Hardware Native BarcodeDetector (C++ accelerated — zero UI lag!)
                 if (nativeDet) {
                     const hits = await nativeDet.detect(vid);
-                    if (hits && hits.length && hits[0].rawValue) {
-                        pushBarcode(hits[0].rawValue, hits[0].format || 'HD');
-                    }
+                    if (hits && hits.length && hits[0].rawValue) pushBarcode(hits[0].rawValue, hits[0].format || 'HD');
                     return;
                 }
-                // 2. Fallback ONLY when native BarcodeDetector is unavailable (e.g., iOS Safari)
                 if (zxingReader && window.ZXing) {
                     const vw = vid.videoWidth, vh = vid.videoHeight;
                     const cw = Math.min(vw, 640), ch = Math.round(cw * (vh / vw));
@@ -294,12 +326,7 @@
             await initDecoders();
             try {
                 stream = await navigator.mediaDevices.getUserMedia({
-                    video: {
-                        facingMode: { ideal: 'environment' },
-                        width: { ideal: 1280 },
-                        height: { ideal: 720 },
-                        focusMode: { ideal: 'continuous' },
-                    },
+                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, focusMode: { ideal: 'continuous' } },
                     audio: false,
                 });
                 vid.srcObject = stream;
@@ -314,10 +341,10 @@
                 running = true;
                 btn.className = 'btn btn-stop';
                 btn.textContent = '⏹️ إيقاف الكاميرا';
-                setStatus(nativeDet ? '🟢 كاميرا فائقة السرعة شغالة — وجّه على الباركود!' : '🟢 كاميرا HD شغالة (ZXing 1D/2D) — وجّه الخط الأحمر على الباركود!');
-                scanTimer = setInterval(scanFrame, nativeDet ? 80 : 220);
+                setStatus('🟢 الكاميرا شغالة بأعلى سرعة — وجّه الليزر على الباركود!');
+                scanTimer = setInterval(scanFrame, nativeDet ? 70 : 210);
             } catch (e) {
-                setStatus('⚠️ اسمح بصلاحية الكاميرا من المتصفح ثم أعد المحاولة: ' + (e.message || e), false);
+                setStatus('⚠️ اسمح بصلاحية الكاميرا ثم أعد المحاولة: ' + (e.message || e), false);
             }
         }
 
@@ -343,15 +370,13 @@
                 if (caps.zoom) {
                     const clamped = Math.min(caps.zoom.max, Math.max(caps.zoom.min, z));
                     await track.applyConstraints({ advanced: [{ zoom: clamped }] });
-                } else {
-                    vid.style.transform = `scale(${z})`;
-                }
+                } else vid.style.transform = `scale(${z})`;
             } catch { vid.style.transform = `scale(${z})`; }
         }
 
-        // Lazy-loaded OCR Engine to read ANY printed digits/IMEI/scratched barcodes!
         let tesseractLoaded = false;
         async function captureDigitsOCR() {
+            unlockAudio();
             if (!running || !vid.videoWidth) return setStatus('شغّل الكاميرا أولاً ووجّهها على الأرقام ثم اضغط OCR!', false);
             setStatus('⏳ جاري قراءة الأرقام المطبوعة بدقة (OCR)...');
             try {
@@ -371,12 +396,10 @@
                 ctx.filter = 'contrast(1.6) grayscale(1)';
                 ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, sw, sh);
                 ctx.filter = 'none';
-                const { data } = await Tesseract.recognize(cap, 'eng', {
-                    tessedit_char_whitelist: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-'
-                });
+                const { data } = await Tesseract.recognize(cap, 'eng', { tessedit_char_whitelist: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-' });
                 const cleaned = (data.text || '').replace(/[^0-9A-Z-]/gi, ' ').trim().split(/\s+/).filter(t => t.length >= 4).sort((a, b) => b.length - a.length)[0] || '';
                 if (!cleaned) return setStatus('⚠️ لم يتم التعرف على أرقام واضحة — قرّب الكاميرا أو شغّل الفلاش وحاول تاني', false);
-                await pushBarcode(cleaned, 'OCR أرقام');
+                pushBarcode(cleaned, 'OCR');
             } catch (e) {
                 setStatus('❌ خطأ في قراءة الأرقام: ' + (e.message || e), false);
             }
