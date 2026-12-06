@@ -122,16 +122,44 @@
         let nativeDet = null, zxingReader = null;
         let lastCode = '', lastAt = 0;
         const historyList = [];
+        let sharedAudioCtx = null;
+
+        function unlockAudio() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!sharedAudioCtx) sharedAudioCtx = new AC();
+                if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+            } catch {}
+        }
 
         function playBeep() {
             try {
-                const ac = new (window.AudioContext || window.webkitAudioContext)();
-                const o = ac.createOscillator(), g = ac.createGain();
-                o.type = 'sine'; o.frequency.value = 1520; g.gain.value = 0.16;
-                o.connect(g); g.connect(ac.destination); o.start();
-                setTimeout(() => { o.stop(); ac.close(); }, 90);
+                unlockAudio();
+                if (sharedAudioCtx) {
+                    const now = sharedAudioCtx.currentTime;
+                    const o = sharedAudioCtx.createOscillator();
+                    const g = sharedAudioCtx.createGain();
+                    o.type = 'triangle';
+                    o.frequency.setValueAtTime(2250, now);
+                    o.frequency.setValueAtTime(2650, now + 0.045);
+                    g.gain.setValueAtTime(0.001, now);
+                    g.gain.linearRampToValueAtTime(0.28, now + 0.01);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                    o.connect(g); g.connect(sharedAudioCtx.destination);
+                    o.start(now); o.stop(now + 0.12);
+                }
             } catch {}
-            if (navigator.vibrate) navigator.vibrate([60, 30, 60]);
+            if (navigator.vibrate) navigator.vibrate(55);
+            const ret = document.querySelector('.reticle');
+            if (ret) {
+                ret.style.borderColor = '#00e5ff';
+                ret.style.boxShadow = '0 0 28px rgba(0,229,255,0.85), 0 0 0 9999px rgba(0,0,0,0.35)';
+                setTimeout(() => {
+                    ret.style.borderColor = 'rgba(0, 230, 118, 0.85)';
+                    ret.style.boxShadow = '0 0 0 9999px rgba(0, 0, 0, 0.35)';
+                }, 220);
+            }
         }
 
         function setStatus(msg, ok = true) {
@@ -219,22 +247,21 @@
             if (!running || tickBusy || !vid.videoWidth) return;
             tickBusy = true;
             try {
-                // 1. Hardware Native BarcodeDetector (super fast & accurate for ALL 1D/2D!)
+                // 1. Hardware Native BarcodeDetector (C++ accelerated — zero UI lag!)
                 if (nativeDet) {
                     const hits = await nativeDet.detect(vid);
                     if (hits && hits.length && hits[0].rawValue) {
-                        await pushBarcode(hits[0].rawValue, hits[0].format || 'HD');
-                        tickBusy = false;
-                        return;
+                        pushBarcode(hits[0].rawValue, hits[0].format || 'HD');
                     }
+                    return;
                 }
-                // 2. High-Contrast ZXing TRY_HARDER on cropped central band (excellent for 1D barcodes on iOS/all devices!)
+                // 2. Fallback ONLY when native BarcodeDetector is unavailable (e.g., iOS Safari)
                 if (zxingReader && window.ZXing) {
                     const vw = vid.videoWidth, vh = vid.videoHeight;
-                    const cw = Math.min(vw, 960), ch = Math.round(cw * (vh / vw));
+                    const cw = Math.min(vw, 640), ch = Math.round(cw * (vh / vw));
                     cap.width = cw; cap.height = ch;
                     ctx.drawImage(vid, 0, 0, cw, ch);
-                    const imgData = ctx.getImageData(0, Math.round(ch * 0.12), cw, Math.round(ch * 0.76));
+                    const imgData = ctx.getImageData(0, Math.round(ch * 0.18), cw, Math.round(ch * 0.64));
                     const len = imgData.data.length / 4;
                     const lum = new Uint8ClampedArray(len);
                     for (let i = 0, j = 0; i < imgData.data.length; i += 4, j++) {
@@ -244,15 +271,14 @@
                     const bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(src));
                     try {
                         const res = zxingReader.decode(bmp);
-                        if (res && res.getText()) {
-                            await pushBarcode(res.getText(), 'ZXing');
-                        }
+                        if (res && res.getText()) pushBarcode(res.getText(), 'ZXing');
                     } catch {}
                 }
             } catch {} finally { tickBusy = false; }
         }
 
         async function toggleCamera() {
+            unlockAudio();
             const btn = document.getElementById('btn-cam');
             if (running) {
                 running = false;
@@ -288,8 +314,8 @@
                 running = true;
                 btn.className = 'btn btn-stop';
                 btn.textContent = '⏹️ إيقاف الكاميرا';
-                setStatus(nativeDet ? '🟢 كاميرا HD شغالة (محرك فائق الدقة 1D/2D) — وجّه على الباركود!' : '🟢 كاميرا HD شغالة (ZXing 1D/2D) — وجّه الخط الأحمر على الباركود!');
-                scanTimer = setInterval(scanFrame, 150);
+                setStatus(nativeDet ? '🟢 كاميرا فائقة السرعة شغالة — وجّه على الباركود!' : '🟢 كاميرا HD شغالة (ZXing 1D/2D) — وجّه الخط الأحمر على الباركود!');
+                scanTimer = setInterval(scanFrame, nativeDet ? 80 : 220);
             } catch (e) {
                 setStatus('⚠️ اسمح بصلاحية الكاميرا من المتصفح ثم أعد المحاولة: ' + (e.message || e), false);
             }
