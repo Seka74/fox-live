@@ -358,7 +358,8 @@
             'FOX-MOBILE': { acc: '#00f59b', icon: '📱', name: 'FOX Mobile — الموبايل والصيانة', invLbl: 'المخزن والأسعار', invIc: '📱', recLbl: '🔧 أحدث المبيعات والصيانة', salesLbl: 'إيرادات اليوم', posLbl: '📱 كاشير الموبايل — بيع أجهزة وإكسسوارات' },
             'FOX-DENTAL': { acc: '#38bdf8', icon: '🦷', name: 'FOX Dental — عيادة الأسنان', invLbl: 'المستلزمات', invIc: '🦷', recLbl: '🦷 أحدث الدفعات والكشوفات', salesLbl: 'تحصيلات اليوم', posLbl: '🦷 تسجيل كشف / دفعة سريعة' },
             'FOX-CLINIC': { acc: '#38bdf8', icon: '🦷', name: 'FOX Dental — عيادة الأسنان', invLbl: 'المستلزمات', invIc: '🦷', recLbl: '🦷 أحدث الدفعات والكشوفات', salesLbl: 'تحصيلات اليوم', posLbl: '🦷 تسجيل كشف / دفعة سريعة' },
-            'FOX-GYM':    { acc: '#a3e635', icon: '🏋️', name: 'FOX Gym — الجيم والنوادي الرياضية', invLbl: 'بار المكملات', invIc: '🥤', recLbl: '🎫 أحدث الاشتراكات والتجديدات', salesLbl: 'إيراد الجيم اليوم', posLbl: '🥤 بيع بار المكملات والمشروبات' },
+            'FOX-GYM':    { acc: '#0F766E', icon: '', name: 'FOX Gym — الجيم والنوادي الرياضية', invLbl: 'بار المكملات', invIc: '', recLbl: 'أحدث الاشتراكات والتجديدات', salesLbl: 'إيراد الجيم اليوم', posLbl: 'بيع بار المكملات والمشروبات' },
+            'FOX-CENTER': { acc: '#C2410C', icon: '', name: 'FOX Center — السناتر التعليمية', invLbl: 'المذكرات', invIc: '', recLbl: 'أحدث عمليات الحضور والتحصيل', salesLbl: 'إيراد السنتر اليوم', posLbl: 'تسليم وبيع مذكرة' },
         };
 
         let SESSION = { code: '', pin: '', adminPin: '', isAdmin: true, actor: 'المدير العام', perms: { sales: true, pos: true, price: true, exp: true, del: true }, systems: [], activeSys: null, data: null, mode: 'CLOUD', lanUrl: '' };
@@ -898,5 +899,7 @@
             if (saved?.code && saved?.pin) { document.getElementById('lv-code').value = saved.code; document.getElementById('lv-pin').value = saved.pin; doLogin(true); }
         } catch {}
     </script>
+  <script src="./lucide.min.js"></script>
+  <script src="./fox-clean-ui.js"></script>
 </body>
 </html>
